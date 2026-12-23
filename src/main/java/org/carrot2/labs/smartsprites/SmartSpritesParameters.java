@@ -18,8 +18,6 @@ import org.carrot2.labs.smartsprites.message.Message.MessageType;
 import org.carrot2.labs.smartsprites.message.MessageLog;
 import org.carrot2.util.FileUtils;
 import org.carrot2.util.StringUtils;
-import org.kohsuke.args4j.Argument;
-import org.kohsuke.args4j.Option;
 
 /**
  * Contains invocation parameters for SmartSprites, provides methods for validating the parameters.
@@ -30,7 +28,6 @@ public final class SmartSpritesParameters {
      * must be writable, unless output.dir.path is provided. The root.dir.path can be either absolute, e.g.
      * c:/myproject/web or relative to the directory in which this script is run.
      */
-    @Option(name = "--root-dir-path", required = false, metaVar = "DIR")
     private String rootDir;
 
     /**
@@ -38,8 +35,6 @@ public final class SmartSpritesParameters {
      * {@link #cssFiles} is not empty, {@link #outputDir} must be blank. If both {@link #rootDir} and {@link #cssFiles}
      * are not empty, {@link #outputDir} is supported but only {@link #cssFiles} from {@link #rootDir} are processed.
      */
-    @Argument(metaVar = "CSS-FILES")
-    @Option(name = "--css-files", required = false, metaVar = "FILES")
     private List<String> cssFiles;
 
     /**
@@ -56,7 +51,6 @@ public final class SmartSpritesParameters {
      * <p>
      * If you are using a non-empty output.dir.path, you might want to use an empty css.file.suffix.
      */
-    @Option(name = "--output-dir-path", metaVar = "DIR")
     private String outputDir;
 
     /**
@@ -64,39 +58,33 @@ public final class SmartSpritesParameters {
      * taken relative to document.root.dir.path. Also document-root-relative sprite URLs will be written relative to
      * document.root.dir.path. You can leave this property empty if your CSS uses only CSS-relative image URLs. *
      */
-    @Option(name = "--document-root-dir-path", metaVar = "DIR")
     private String documentRootDir;
 
     /**
      * Message logging level. If you're getting lots of INFO messages and want to see only warnings, set this option to
      * WARN.
      */
-    @Option(name = "--log-level")
     private MessageLevel logLevel;
 
     /**
      * The encoding to assume for input and output CSS files.
      */
-    @Option(name = "--css-file-encoding")
     private String cssFileEncoding;
 
     /**
      * Suffix to be appended to the processed CSS file name.
      */
-    @Option(name = "--css-file-suffix")
     private String cssFileSuffix;
 
     /**
      * The required depth of the generated PNG sprites.
      */
-    @Option(name = "--sprite-png-depth")
     private PngDepth spritePngDepth;
 
     /**
      * If <code>true</code>, SmartSprites will generate the sprite directive indicating that the image is a sprite
      * image.
      */
-    @Option(name = "--mark-sprite-images")
     private boolean markSpriteImages;
 
     /** The default suffix to be added to the generated CSS files. */
