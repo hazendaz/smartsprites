@@ -38,6 +38,7 @@ import org.junit.jupiter.api.io.TempDir;
  */
 class SpriteBuilderTest extends TestWithMemoryMessageSink {
 
+    /** The temporary directory. */
     @TempDir
     private Path temporaryDirectory;
 
@@ -863,6 +864,14 @@ class SpriteBuilderTest extends TestWithMemoryMessageSink {
         return destination.resolve(fixture.substring(fixtureRoot.length()).replaceFirst("^/", "")).toFile();
     }
 
+    /**
+     * Copy fixture.
+     *
+     * @param resourcePath
+     *            the resource path
+     * @param destination
+     *            the destination
+     */
     private void copyFixture(Path resourcePath, Path destination) {
         try {
             Path sourceRoot = Path
