@@ -1,31 +1,62 @@
-# SmartSprites: CSS Sprite Generator Done Right
+# SmartSprites
 
 [![Java CI](https://github.com/hazendaz/smartsprites/actions/workflows/ci.yaml/badge.svg)](https://github.com/hazendaz/smartsprites/actions/workflows/ci.yaml)
-[![Coverage Status](https://coveralls.io/repos/hazendaz/smartsprites/badge.svg?branch=master&service=github)](https://coveralls.io/github/hazendaz/smartsprites?branch=master)
+[![Coverage Status](https://coveralls.io/repos/github/hazendaz/smartsprites/badge.svg?branch=master)](https://coveralls.io/github/hazendaz/smartsprites?branch=master)
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.hazendaz/smartsprites.svg)](https://central.sonatype.com/artifact/com.github.hazendaz/smartsprites)
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 
-![hazendaz](src/site/resources/images/hazendaz-banner.jpg)
+SmartSprites automatically generates CSS sprites from individual images and updates the corresponding CSS references. It eliminates manual sprite assembly and coordinate maintenance in development and build workflows.
 
-CSS Sprites Generator Done Right. SmartSprites maintains CSS sprites in your designs, fully automatically. No tedious copying and pasting to your CSS when adding or changing sprite images.
+## Purpose and usage
 
-## Supported Fork
-This fork continues maintenance and support of the original SmartSprites project.
+SmartSprites is a build-time tool. Its generated sprite images and CSS should be tested, versioned, packaged, and deployed with the application. It is not a production runtime service or application-level image-generation API.
 
-Project licensing metadata and LICENSE text have been normalized to the canonical SPDX BSD-3-Clause format for improved compatibility with automated license scanners and enterprise procurement systems.
-No material licensing restrictions were added.
+Maven is the supported integration mechanism. Use the [SmartSprites Maven plugin](https://github.com/hazendaz/smartsprites-maven-plugin) to run the core engine as part of a Maven project.
 
-## Heads up, discontinued software from original author!
+The core project provides the reusable Java implementation and is published as `com.github.hazendaz:smartsprites`. The Maven plugin consumes that core engine and provides the supported, consumer-facing build integration. Configuration details and plugin usage are documented in the [smartsprites-maven-plugin repository](https://github.com/hazendaz/smartsprites-maven-plugin).
 
-Since the modern web does not rely on small bitmaps any more, SmartSprites becomes irrelevant.
+## Project status and ownership
 
-## Usage
-SmartSprites is consumed through the [SmartSprites Maven plugin](https://github.com/hazendaz/smartsprites-maven-plugin), which integrates sprite generation into your normal Maven build.
-See the plugin project documentation for supported configuration and usage.
+This project is maintained by [Hazendaz](https://github.com/hazendaz). It is a long-maintained fork of the original SmartSprites project, with more than 600 commits added by the fork.
 
-## Documentation
+SmartSprites was originally created by Stanisław Osiński and developed under Carrot Search. The original authorship and `2007-2009` copyright attribution are preserved; this fork's maintenance began in 2021. The original upstream project is inactive, and its former infrastructure is not the maintained project source of support.
 
-For more instructions on using SmartSprites and a detailed 
-syntax reference, please see:
+## Building from source
 
-https://hazendaz.github.io/smartsprites/
+Requirements:
+
+- JDK 11 or newer
+- No globally installed Maven; builds use the Maven Wrapper
+
+The repository wrapper is configured for Maven 3.10.3.
+
+Clone and enter the repository:
+
+```shell
+git clone https://github.com/hazendaz/smartsprites.git
+cd smartsprites
+```
+
+Build and verify the project:
+
+```shell
+./mvnw verify --batch-mode --no-transfer-progress --show-version -Dlicense.skip=true
+```
+
+Run the test suite:
+
+```shell
+./mvnw test --batch-mode --no-transfer-progress --show-version -Dlicense.skip=true
+```
+
+Package the core artifact:
+
+```shell
+./mvnw package --batch-mode --no-transfer-progress --show-version -Dlicense.skip=true
+```
+
+The packaged core JAR is written under `target/`. On Windows, use `mvnw.cmd` instead of `./mvnw`.
+
+## License and attribution
+
+SmartSprites is licensed under the [BSD 3-Clause License](LICENSE). The current copyright and the original Stanisław Osiński copyright remain in [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
