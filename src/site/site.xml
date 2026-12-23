@@ -30,11 +30,11 @@
     <body>
         <links>
             <item name="Hazendaz" href="https://github.com/hazendaz" />
-            <item name="Documentation" href="https://github.com/carrotsearch/smartsprites/wiki/Documentation" />
+            <item name="Maven plugin" href="https://github.com/hazendaz/smartsprites-maven-plugin" />
         </links>
         <menu ref="reports" />
         <menu name="Smartsprites">
-            <item name="Documentation" href="https://github.com/carrotsearch/smartsprites/wiki/Documentation" />
+            <item name="Maven plugin" href="https://github.com/hazendaz/smartsprites-maven-plugin" />
             <item name="Index" href="website/index.html" />
         </menu>
     </body>
