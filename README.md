@@ -1,5 +1,4 @@
-SmartSprites: CSS Sprite Generator Done Right
-=============================================
+# SmartSprites: CSS Sprite Generator Done Right
 
 [![Java CI](https://github.com/hazendaz/smartsprites/actions/workflows/ci.yaml/badge.svg)](https://github.com/hazendaz/smartsprites/actions/workflows/ci.yaml)
 [![Coverage Status](https://coveralls.io/repos/hazendaz/smartsprites/badge.svg?branch=master&service=github)](https://coveralls.io/github/hazendaz/smartsprites?branch=master)
@@ -10,38 +9,23 @@ SmartSprites: CSS Sprite Generator Done Right
 
 CSS Sprites Generator Done Right. SmartSprites maintains CSS sprites in your designs, fully automatically. No tedious copying and pasting to your CSS when adding or changing sprite images.
 
-Supported Fork
---------------
+## Supported Fork
 This fork continues maintenance and support of the original SmartSprites project.
 
-Project licensing metadata and LICENSE text have been normalized to the canonical SPDX BSD-3-Clause format for improved compatibility with automated license scanners and enterprise procurement systems. No material licensing restrictions were added.
+Project licensing metadata and LICENSE text have been normalized to the canonical SPDX BSD-3-Clause format for improved compatibility with automated license scanners and enterprise procurement systems.
+No material licensing restrictions were added.
 
-Heads up, discontinued software from original author!
------------------------------------------------------
+## Heads up, discontinued software from original author!
 
-Since the modern web does not rely on small bitmaps any more, SmartSprites becomes irrelevant. We're not planning any new releases, but feel free to fork and use the code if you find it useful.
+Since the modern web does not rely on small bitmaps any more, SmartSprites becomes irrelevant.
 
-This fork is in fact alive still in case of needing it since I support the maven plugin I felt it reasonable for smartsprites to continue for now as there are users of this still.
+## Usage
+SmartSprites is consumed through the [SmartSprites Maven plugin](https://github.com/hazendaz/smartsprites-maven-plugin), which integrates sprite generation into your normal Maven build.
+See the plugin project documentation for supported configuration and usage.
 
-Quick start
------------
-
-1. Download SmartSprites binaries
-
-2. Run:
-
-       smartsprites --root-dir-path test/real-world-example
-
-3. Look in +test/real-world-example+ for the results.
-
-Documentation
--------------
+## Documentation
 
 For more instructions on using SmartSprites and a detailed 
 syntax reference, please see:
 
 https://hazendaz.github.io/smartsprites/
-Maven plugin
-------------
-
-See [maven](https://github.com/hazendaz/smartsprites-maven-plugin/)

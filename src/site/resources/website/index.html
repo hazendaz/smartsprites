@@ -30,7 +30,6 @@
   <ul class="menu">
     <li><a href="#about">About</a></li>
     <li><a href="#usage">Usage</a></li>
-    <li><a href="download.html?v0.2.13">Download</a></li>
     <li><a href="#source">Source code</a></li>
     <li><a href="#tutorials">Tutorials</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -166,7 +165,7 @@
         <li>
           <strong>Easy integration with build systems</strong>: Transparent
           processing is the driving force behind SmartSprites, using a
-          dedicated Ant task <strong class="new">(NEW!)</strong>it can be very easily
+          Maven plugin integration lets sprite generation run as part of your build.
           integrated into automated build scripts.
         </li>
 
@@ -493,19 +492,16 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
 
         <li>
           <p>
-            <strong>Obtain SmartSprites and the software it requires</strong>.
+            <strong>Use SmartSprites through Maven</strong>.
           </p>
 
           <ol>
             <li>
-              Download and install Java JDK version 5 or above (<a
-              href="http://java.sun.com/javase/downloads/index.jsp">JDK 6</a>
-              recommended).
+              Add the maintained <a href="https://github.com/hazendaz/smartsprites-maven-plugin">SmartSprites Maven plugin</a>
+              to your build. Its documentation describes supported configuration.
             </li>
 
             <li>
-              <a href="download.html?v0.2.10">Download SmartSprites</a>
-              and unpack the archive.
             </li>
           </ol>
 
@@ -514,22 +510,18 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
           </p>
 
           <p>
-            Now you're really ready to run SmartSprites.
+            Sprite generation then runs as part of your normal Maven build.
           </p>
         </li>
 
         <li>
           <p>
-            <strong>Run SmartSprites</strong>.
+            <strong>Configure sprite generation in Maven</strong>.
           </p>
 
           <ol>
             <li>
-              On Windows:
-              <code>smartsprites --root-dir-path c:/example</code>
-
-              On Linux:
-              <code>./smartsprites.sh --root-dir-path /home/user/example</code>
+              Follow the plugin project's usage guide for supported Maven configuration.
             </li>
 
             <li>
@@ -616,7 +608,7 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
         <li>
           <a name="global-options"><strong>Tune global options</strong></a>.
           SmartSprites has a number of additional options you can specify
-          in the command line invocation to further tune your designs.
+          in the plugin configuration to further tune your designs.
 
           <ul>
             <li>
@@ -659,9 +651,6 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
               </p>
 
               <p>
-                To specify the list of CSS files to process in the SmartSprites Ant task, use
-                one or more nested <tt>fileset</tt> elements. Please see the
-                <tt>build.xml</tt> file in the distribution archive for an example.
               </p>
             </li>
 
@@ -764,13 +753,8 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
         </li>
 
         <li>
-          <strong>Integrate SmartSprites with your build scripts.</strong> SmartSprites comes
-          with an Ant that performs sprite processing and has exactly the
-          same options as the command line invocation. For an example invocation
-          of the task, please take a look at the <tt>build.xml</tt> script, whose <tt>process</tt>
-          task reads parameters from <tt>smartsprites.properties</tt> and generates sprites.
-          Please note that, contrary to the command line interface, the Ant task resolves all
-          relative paths against the directory in which the <tt>build.xml</tt> script is located.
+          For build integration, use the maintained
+          <a href="https://github.com/hazendaz/smartsprites-maven-plugin">SmartSprites Maven plugin</a>.
         </li>
       </ol>
     </div>
@@ -780,9 +764,8 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
       <h1>Maven plugin</h1>
 
       <p>
-        A SmartSprites <a href="http://blog.jangaroo.net/2012/07/managing-sprites-with-smartsprites-and.html">Maven plugin</a> is available
-        as part of the <a href="http://www.jangaroo.net/home/index.html">Jangaroo project</a>. If your project
-        uses Maven, you can easily integrate SmartSprites processing as part of your builds.
+        The maintained <a href="https://github.com/hazendaz/smartsprites-maven-plugin">SmartSprites Maven plugin</a>
+        integrates sprite generation into your normal Maven build. See that project's documentation for usage.
       </p>
 
     </div>
@@ -934,7 +917,6 @@ sprite-image: url('../sprite.png?<strong>${sha512}</strong>')</code>
       </p>
 
       <div class="build-info">
-        <a href="https://github.com/hazendaz/smartsprites/releases">Download development version binaries</a><br />
         <a href="http://builds.carrot2.org/browse/SMARTSPRITES-HEAD/latest/artifact/JOB1/Code-Quality-Reports/surefire-report.html">View Unit Tests Report</a><br />
         <a href="http://builds.carrot2.org/browse/SMARTSPRITES-HEAD/latest/artifact/JOB1/Code-Quality-Reports/clover/index.html">View Code Coverage Report</a><br />
         <a href="http://builds.carrot2.org/browse/SMARTSPRITES-HEAD/latest/artifact/JOB1/Code-Quality-Reports/cpd.html">View Code Duplication Report</a><br />

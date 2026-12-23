@@ -35,7 +35,6 @@
         <menu ref="reports" />
         <menu name="Smartsprites">
             <item name="Documentation" href="https://github.com/carrotsearch/smartsprites/wiki/Documentation" />
-            <item name="Download" href="website/download.html" />
             <item name="Index" href="website/index.html" />
         </menu>
     </body>
