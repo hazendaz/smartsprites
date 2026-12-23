@@ -3,7 +3,10 @@
 [![Java CI](https://github.com/hazendaz/smartsprites/actions/workflows/ci.yaml/badge.svg)](https://github.com/hazendaz/smartsprites/actions/workflows/ci.yaml)
 [![Coverage Status](https://coveralls.io/repos/github/hazendaz/smartsprites/badge.svg?branch=master)](https://coveralls.io/github/hazendaz/smartsprites?branch=master)
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.hazendaz/smartsprites.svg)](https://central.sonatype.com/artifact/com.github.hazendaz/smartsprites)
+[![Documentation](https://img.shields.io/badge/docs-SmartSprites-blue)](https://hazendaz.github.io/smartsprites/)
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
+
+![hazendaz](src/site/resources/images/hazendaz-banner.jpg)
 
 SmartSprites automatically generates CSS sprites from individual images and updates the corresponding CSS references. It eliminates manual sprite assembly and coordinate maintenance in development and build workflows.
 
