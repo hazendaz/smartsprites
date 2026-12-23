@@ -263,6 +263,26 @@ class SpriteBuilderTest extends TestWithMemoryMessageSink {
     }
 
     /**
+     * Test jpeg sprite output.
+     *
+     * @throws IOException
+     *             the io exception
+     */
+    @Test
+    void testJpegSpriteOutput() throws IOException {
+        final File testDir = testDir("simple-horizontal-sprite");
+        final File css = testDir.toPath().resolve("css/style.css").toFile();
+        final String original = java.nio.file.Files.readString(css.toPath());
+        java.nio.file.Files.writeString(css.toPath(), original.replace("sprite.png", "sprite.jpg"));
+
+        buildSprites(testDir);
+
+        assertThat(testDir.toPath().resolve("img/sprite.jpg")).exists();
+        assertThat(javax.imageio.ImageIO.read(testDir.toPath().resolve("img/sprite.jpg").toFile()).getType())
+                .isEqualTo(BufferedImage.TYPE_3BYTE_BGR);
+    }
+
+    /**
      * Test unsupported sprite properties.
      *
      * @throws IOException

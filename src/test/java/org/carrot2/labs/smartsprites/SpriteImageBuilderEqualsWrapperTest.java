@@ -36,6 +36,17 @@ class SpriteImageBuilderEqualsWrapperTest {
     }
 
     /**
+     * Wrapper is equal to itself.
+     */
+    @Test
+    void wrapperIsEqualToItself() {
+        final SpriteImageBuilder.BufferedImageEqualsWrapper wrapper = new SpriteImageBuilder.BufferedImageEqualsWrapper(
+                new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB));
+
+        assertThat(wrapper).isEqualTo(wrapper);
+    }
+
+    /**
      * Equal images match and ignore fully transparent pixel colors.
      */
     @Test
