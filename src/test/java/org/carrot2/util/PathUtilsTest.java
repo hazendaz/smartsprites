@@ -151,4 +151,17 @@ class PathUtilsTest {
         assertEquals("java" + SEP + "bin" + SEP, result,
                 "Result should end with separator when newPath ends with separator");
     }
+
+    /** Paths on different Windows drives do not have a relative path. */
+    @Test
+    void windowsPathsOnDifferentDrivesReturnNull() {
+        assertEquals(null, PathUtils.getRelativeFilePath("C:\\projects\\app", "D:\\projects\\app\\src"));
+    }
+
+    /** A Windows drive path cannot be made relative to a path without a drive. */
+    @Test
+    void windowsDriveAndDriveRelativePathsReturnNull() {
+        assertEquals(null, PathUtils.getRelativeFilePath("C:\\projects\\app", "projects\\app\\src"));
+        assertEquals(null, PathUtils.getRelativeFilePath("projects\\app", "C:\\projects\\app\\src"));
+    }
 }

@@ -149,6 +149,31 @@ class ColorQuantizerTest extends BufferedImageTestBase {
     }
 
     /**
+     * Test quantize many distinct colors with uneven frequency.
+     */
+    @Test
+    void testQuantizeManyDistinctColorsWithUnevenFrequency() {
+        final BufferedImage image = new BufferedImage(64, 64, BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                final int sample = (x * 193 + y * 977 + x * y * 31) & 0xffffff;
+                image.setRGB(x, y, 0xff000000 | sample);
+            }
+        }
+        // Make one color dominate so the quantizer's threshold/pruning path sees both rare and common nodes.
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                image.setRGB(x, y, 0xff204060);
+            }
+        }
+
+        final BufferedImage quantized = ColorQuantizer.quantize(image);
+
+        assertEquals(BufferedImage.TYPE_BYTE_INDEXED, quantized.getType());
+        org.carrot2.labs.test.Assertions.assertThat(quantized).isIndexedColor();
+    }
+
+    /**
      * Test many colors reduce.
      *
      * @throws IOException
