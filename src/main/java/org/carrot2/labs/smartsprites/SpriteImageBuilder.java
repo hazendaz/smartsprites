@@ -43,6 +43,7 @@ import org.carrot2.util.FileUtils;
  */
 public class SpriteImageBuilder {
 
+    /** The cannot read input file message. */
     private static final String CANNOT_READ_INPUT_FILE_MESSAGE = "Can't read input file!";
 
     /** This builder's configuration. */
@@ -482,6 +483,12 @@ public class SpriteImageBuilder {
 
         /** The image. */
         private BufferedImage image;
+
+        /**
+         * Instantiates a new buffered image transcoder.
+         */
+        private BufferedImageTranscoder() {
+        }
 
         @Override
         public BufferedImage createImage(int width, int height) {

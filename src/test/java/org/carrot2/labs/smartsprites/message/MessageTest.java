@@ -20,6 +20,12 @@ import org.junit.jupiter.api.Test;
 class MessageTest {
 
     /**
+     * Instantiates a new message test.
+     */
+    MessageTest() {
+    }
+
+    /**
      * Warn creates message with warn level and no css path.
      */
     @Test

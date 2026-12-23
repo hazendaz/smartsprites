@@ -23,6 +23,12 @@ import amd.Quantize;
 class ColorQuantizerTest extends BufferedImageTestBase {
 
     /**
+     * Instantiates a new color quantizer test.
+     */
+    ColorQuantizerTest() {
+    }
+
+    /**
      * Test one color.
      *
      * @throws IOException

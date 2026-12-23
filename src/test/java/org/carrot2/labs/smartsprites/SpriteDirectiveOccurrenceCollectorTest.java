@@ -25,6 +25,12 @@ class SpriteDirectiveOccurrenceCollectorTest extends TestWithMemoryMessageSink {
     SpriteDirectiveOccurrenceCollector spriteDirectiveOccurrenceCollector;
 
     /**
+     * Instantiates a new sprite directive occurrence collector test.
+     */
+    SpriteDirectiveOccurrenceCollectorTest() {
+    }
+
+    /**
      * Prepare.
      */
     @BeforeEach

@@ -454,6 +454,12 @@ public class Quantize {
 
             /** The color number. */
             int colorNumber;
+
+            /**
+             * Instantiates a new search.
+             */
+            Search() {
+            }
         }
 
         /**

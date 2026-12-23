@@ -27,6 +27,12 @@ import org.junit.jupiter.api.Test;
 class SpriteImageDirectiveTest extends TestWithMemoryMessageSink {
 
     /**
+     * Instantiates a new sprite image directive test.
+     */
+    SpriteImageDirectiveTest() {
+    }
+
+    /**
      * Test empty.
      */
     @Test

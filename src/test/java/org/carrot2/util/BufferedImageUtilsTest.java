@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class BufferedImageUtilsTest extends BufferedImageTestBase {
 
     /**
+     * Instantiates a new buffered image utils test.
+     */
+    BufferedImageUtilsTest() {
+    }
+
+    /**
      * Test has alpha transparency partial.
      *
      * @throws IOException

@@ -26,6 +26,12 @@ public abstract class TestWithMemoryMessageSink {
     protected List<Message> messages;
 
     /**
+     * Instantiates a new test with memory message sink.
+     */
+    public TestWithMemoryMessageSink() {
+    }
+
+    /**
      * Sets the up message log with memory message sink.
      */
     @BeforeEach

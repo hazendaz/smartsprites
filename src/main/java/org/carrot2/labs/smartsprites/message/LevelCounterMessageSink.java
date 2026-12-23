@@ -20,6 +20,12 @@ public class LevelCounterMessageSink implements MessageSink {
     /** Number of warning messages. */
     private int warnCount = 0;
 
+    /**
+     * Instantiates a new level counter message sink.
+     */
+    public LevelCounterMessageSink() {
+    }
+
     @Override
     public void add(Message message) {
         if (MessageLevel.INFO.equals(message.level)) {

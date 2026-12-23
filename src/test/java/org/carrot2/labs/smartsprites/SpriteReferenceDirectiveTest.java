@@ -50,6 +50,12 @@ class SpriteReferenceDirectiveTest extends TestWithMemoryMessageSink {
             VERTICAL_SPRITE_IMAGE_DIRECTIVE_WITH_LAYOUT);
 
     /**
+     * Instantiates a new sprite reference directive test.
+     */
+    SpriteReferenceDirectiveTest() {
+    }
+
+    /**
      * Test empty.
      */
     @Test

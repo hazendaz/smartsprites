@@ -41,6 +41,12 @@ class SpriteBuilderTest extends TestWithMemoryMessageSink {
     private SpriteBuilder spriteBuilder;
 
     /**
+     * Instantiates a new sprite builder test.
+     */
+    SpriteBuilderTest() {
+    }
+
+    /**
      * Sets the up headless mode.
      */
     @BeforeEach

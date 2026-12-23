@@ -25,6 +25,12 @@ import org.junit.jupiter.api.io.TempDir;
 class FileUtilsTest {
 
     /**
+     * Instantiates a new file utils test.
+     */
+    FileUtilsTest() {
+    }
+
+    /**
      * Canonicalize empty.
      */
     @Test

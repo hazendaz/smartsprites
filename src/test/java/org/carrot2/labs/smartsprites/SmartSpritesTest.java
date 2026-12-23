@@ -30,6 +30,12 @@ class SmartSpritesTest {
     private ByteArrayOutputStream capturedOut;
 
     /**
+     * Instantiates a new smart sprites test.
+     */
+    SmartSpritesTest() {
+    }
+
+    /**
      * Sets up output capture.
      */
     @BeforeEach

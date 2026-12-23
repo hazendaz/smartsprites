@@ -26,6 +26,12 @@ import org.junit.jupiter.api.Test;
 class CssSyntaxUtilsTest extends TestWithMemoryMessageSink {
 
     /**
+     * Instantiates a new css syntax utils test.
+     */
+    CssSyntaxUtilsTest() {
+    }
+
+    /**
      * Test empty.
      */
     @Test

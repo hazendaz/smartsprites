@@ -62,6 +62,12 @@ public class SmartSpritesTask extends Task {
     private List<String> cssFiles = new ArrayList<>();
 
     /**
+     * Instantiates a new smart sprites task.
+     */
+    public SmartSpritesTask() {
+    }
+
+    /**
      * Sets the root dir.
      *
      * @param dir
@@ -195,6 +201,12 @@ public class SmartSpritesTask extends Task {
      * The Class AntLogMessageSink.
      */
     private class AntLogMessageSink implements MessageSink {
+        /**
+         * Instantiates a new ant log message sink.
+         */
+        private AntLogMessageSink() {
+        }
+
         @Override
         public void add(Message message) {
             if (MessageLevel.COMPARATOR.compare(message.level, logLevel) >= 0) {
@@ -213,6 +225,12 @@ public class SmartSpritesTask extends Task {
 
         /** The failure level. */
         MessageLevel failureLevel = null;
+
+        /**
+         * Instantiates a new failure detector message sink.
+         */
+        private FailureDetectorMessageSink() {
+        }
 
         @Override
         public void add(Message message) {

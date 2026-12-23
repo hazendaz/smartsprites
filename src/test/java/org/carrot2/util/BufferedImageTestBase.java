@@ -18,6 +18,12 @@ import javax.imageio.ImageIO;
 public class BufferedImageTestBase {
 
     /**
+     * Instantiates a new buffered image test base.
+     */
+    public BufferedImageTestBase() {
+    }
+
+    /**
      * Image.
      *
      * @param fileName

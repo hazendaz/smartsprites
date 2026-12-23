@@ -23,6 +23,12 @@ class PathUtilsTest {
     private static final String SEP = File.separator;
 
     /**
+     * Instantiates a new path utils test.
+     */
+    PathUtilsTest() {
+    }
+
+    /**
      * Returns empty string when old path is null.
      */
     @Test

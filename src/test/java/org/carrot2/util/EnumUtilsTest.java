@@ -20,6 +20,12 @@ import org.junit.jupiter.api.Test;
 class EnumUtilsTest {
 
     /**
+     * Instantiates a new enum utils test.
+     */
+    EnumUtilsTest() {
+    }
+
+    /**
      * Value of valid name returns matching enum constant.
      */
     @Test

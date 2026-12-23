@@ -19,6 +19,12 @@ import org.carrot2.labs.smartsprites.message.Message;
 public class Assertions {
 
     /**
+     * Instantiates a new assertions.
+     */
+    public Assertions() {
+    }
+
+    /**
      * Creates a {@link MessageAssertion}.
      *
      * @param actual

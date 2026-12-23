@@ -34,6 +34,12 @@ class FileSystemResourceHandlerTest {
     private MessageLog messageLog;
 
     /**
+     * Instantiates a new file system resource handler test.
+     */
+    FileSystemResourceHandlerTest() {
+    }
+
+    /**
      * Sets up the message log.
      */
     @BeforeEach

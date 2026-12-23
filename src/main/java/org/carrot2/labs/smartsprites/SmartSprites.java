@@ -21,6 +21,12 @@ import org.kohsuke.args4j.ParserProperties;
 public class SmartSprites {
 
     /**
+     * Instantiates a new smart sprites.
+     */
+    public SmartSprites() {
+    }
+
+    /**
      * Entry point to SmartSprites. All parameters are passed as JVM properties.
      *
      * @param args

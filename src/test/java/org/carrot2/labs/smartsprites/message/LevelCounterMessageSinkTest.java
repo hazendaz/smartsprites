@@ -20,6 +20,12 @@ import org.junit.jupiter.api.Test;
 class LevelCounterMessageSinkTest {
 
     /**
+     * Instantiates a new level counter message sink test.
+     */
+    LevelCounterMessageSinkTest() {
+    }
+
+    /**
      * Counts info messages correctly.
      */
     @Test

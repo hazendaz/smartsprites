@@ -50,6 +50,12 @@ class SmartSpritesParametersTest extends TestWithMemoryMessageSink {
     private String existingFilePath;
 
     /**
+     * Instantiates a new smart sprites parameters test.
+     */
+    SmartSpritesParametersTest() {
+    }
+
+    /**
      * Prepare files.
      *
      * @throws IOException

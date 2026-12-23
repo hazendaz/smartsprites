@@ -19,6 +19,12 @@ public class MemoryMessageSink implements MessageSink {
      */
     public final List<Message> messages = new ArrayList<>();
 
+    /**
+     * Instantiates a new memory message sink.
+     */
+    public MemoryMessageSink() {
+    }
+
     @Override
     public void add(Message message) {
         messages.add(message);

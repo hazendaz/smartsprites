@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class PrintStreamMessageSinkTest {
 
     /**
+     * Instantiates a new print stream message sink test.
+     */
+    PrintStreamMessageSinkTest() {
+    }
+
+    /**
      * Prints info message when level is info.
      */
     @Test
