@@ -783,7 +783,7 @@ public class Quantize {
             @Override
             public String toString() {
                 StringBuilder buf = new StringBuilder();
-                if (parent == this) {
+                if (parent.equals(this)) {
                     buf.append("root");
                 } else {
                     buf.append("node");

@@ -7,6 +7,8 @@
  */
 package org.carrot2.labs.smartsprites.css;
 
+import com.google.common.base.Splitter;
+
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -78,7 +80,7 @@ public class CssSyntaxUtils {
     public static List<CssProperty> extractRules(String text, MessageLog messageLog) {
         final List<CssProperty> rules = new ArrayList<>();
 
-        final String[] chunks = text.split(";");
+        final Iterable<String> chunks = Splitter.on(';').omitEmptyStrings().split(text);
         for (final String chunk : chunks) {
             final String[] parts = chunk.split(":", 2);
 

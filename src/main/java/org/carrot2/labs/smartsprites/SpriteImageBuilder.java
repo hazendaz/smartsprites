@@ -506,7 +506,7 @@ public class SpriteImageBuilder {
          *
          * @return the image
          */
-        public BufferedImage getImage() {
+        private BufferedImage getImage() {
             return image;
         }
     }
