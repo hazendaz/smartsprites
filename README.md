@@ -41,13 +41,6 @@ For more instructions on using SmartSprites and a detailed
 syntax reference, please see:
 
 https://hazendaz.github.io/smartsprites/
-
-Eclipse plugin (no longer available)
------------------------------------
-
-An eclipse plugin used to exist but is no longer available and not really needed.  
-The plugin source code is located at [eclipse-plugin](https://github.com/bitExpert/eclipse-smartsprites)
-
 Maven plugin
 ------------
 
