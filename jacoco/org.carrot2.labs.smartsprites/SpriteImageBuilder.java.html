@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SpriteImageBuilder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">smartsprites</a> &gt; <a href="index.source.html" class="el_package">org.carrot2.labs.smartsprites</a> &gt; <span class="el_source">SpriteImageBuilder.java</span></div><h1>SpriteImageBuilder.java</h1><pre class="source lang-java linenums">/*
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SpriteImageBuilder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SmartSprites</a> &gt; <a href="index.source.html" class="el_package">org.carrot2.labs.smartsprites</a> &gt; <span class="el_source">SpriteImageBuilder.java</span></div><h1>SpriteImageBuilder.java</h1><pre class="source lang-java linenums">/*
  * SPDX-License-Identifier: BSD-3-Clause
  * See LICENSE file for details.
  *
@@ -43,6 +43,7 @@ import org.carrot2.util.FileUtils;
  */
 public class SpriteImageBuilder {
 
+    /** The cannot read input file message. */
     private static final String CANNOT_READ_INPUT_FILE_MESSAGE = &quot;Can't read input file!&quot;;
 
     /** This builder's configuration. */
@@ -73,12 +74,12 @@ public class SpriteImageBuilder {
      * @param resourceHandler
      *            the resource handler
      */
-<span class="fc" id="L76">    SpriteImageBuilder(SmartSpritesParameters parameters, MessageLog messageLog, ResourceHandler resourceHandler) {</span>
-<span class="fc" id="L77">        this.messageLog = messageLog;</span>
-<span class="fc" id="L78">        this.parameters = parameters;</span>
-<span class="fc" id="L79">        this.resourceHandler = resourceHandler;</span>
-<span class="fc" id="L80">        spriteImageRenderer = new SpriteImageRenderer(parameters, messageLog);</span>
-<span class="fc" id="L81">    }</span>
+<span class="fc" id="L77">    SpriteImageBuilder(SmartSpritesParameters parameters, MessageLog messageLog, ResourceHandler resourceHandler) {</span>
+<span class="fc" id="L78">        this.messageLog = messageLog;</span>
+<span class="fc" id="L79">        this.parameters = parameters;</span>
+<span class="fc" id="L80">        this.resourceHandler = resourceHandler;</span>
+<span class="fc" id="L81">        spriteImageRenderer = new SpriteImageRenderer(parameters, messageLog);</span>
+<span class="fc" id="L82">    }</span>
 
     /**
      * Builds all sprite images based on the collected directives.
@@ -96,22 +97,22 @@ public class SpriteImageBuilder {
     Multimap&lt;String, SpriteReferenceReplacement&gt; buildSpriteImages(
             Map&lt;String, SpriteImageOccurrence&gt; spriteImageOccurrencesBySpriteId,
             Multimap&lt;String, SpriteReferenceOccurrence&gt; spriteReferenceOccurrencesBySpriteId) throws IOException {
-<span class="fc" id="L99">        timestamp = Instant.now();</span>
+<span class="fc" id="L100">        timestamp = Instant.now();</span>
 
-<span class="fc" id="L101">        final Multimap&lt;String, SpriteReferenceReplacement&gt; spriteReplacementsByFile = LinkedListMultimap.create();</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">        for (final Map.Entry&lt;String, Collection&lt;SpriteReferenceOccurrence&gt;&gt; spriteReferenceOccurrences : spriteReferenceOccurrencesBySpriteId</span>
-<span class="fc" id="L103">                .asMap().entrySet()) {</span>
-<span class="fc" id="L104">            final Map&lt;SpriteReferenceOccurrence, SpriteReferenceReplacement&gt; spriteReferenceReplacements = buildSpriteReplacements(</span>
-<span class="fc" id="L105">                    spriteImageOccurrencesBySpriteId.get(spriteReferenceOccurrences.getKey()),</span>
-<span class="fc" id="L106">                    spriteReferenceOccurrences.getValue());</span>
+<span class="fc" id="L102">        final Multimap&lt;String, SpriteReferenceReplacement&gt; spriteReplacementsByFile = LinkedListMultimap.create();</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        for (final Map.Entry&lt;String, Collection&lt;SpriteReferenceOccurrence&gt;&gt; spriteReferenceOccurrences : spriteReferenceOccurrencesBySpriteId</span>
+<span class="fc" id="L104">                .asMap().entrySet()) {</span>
+<span class="fc" id="L105">            final Map&lt;SpriteReferenceOccurrence, SpriteReferenceReplacement&gt; spriteReferenceReplacements = buildSpriteReplacements(</span>
+<span class="fc" id="L106">                    spriteImageOccurrencesBySpriteId.get(spriteReferenceOccurrences.getKey()),</span>
+<span class="fc" id="L107">                    spriteReferenceOccurrences.getValue());</span>
 
-<span class="fc bfc" id="L108" title="All 2 branches covered.">            for (final SpriteReferenceReplacement spriteReferenceReplacement : spriteReferenceReplacements.values()) {</span>
-<span class="fc" id="L109">                spriteReplacementsByFile.put(spriteReferenceReplacement.spriteReferenceOccurrence.cssFile,</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">            for (final SpriteReferenceReplacement spriteReferenceReplacement : spriteReferenceReplacements.values()) {</span>
+<span class="fc" id="L110">                spriteReplacementsByFile.put(spriteReferenceReplacement.spriteReferenceOccurrence.cssFile,</span>
                         spriteReferenceReplacement);
-<span class="fc" id="L111">            }</span>
-<span class="fc" id="L112">        }</span>
+<span class="fc" id="L112">            }</span>
+<span class="fc" id="L113">        }</span>
 
-<span class="fc" id="L114">        return spriteReplacementsByFile;</span>
+<span class="fc" id="L115">        return spriteReplacementsByFile;</span>
     }
 
     /**
@@ -128,10 +129,10 @@ public class SpriteImageBuilder {
      *             Signals that an I/O exception has occurred.
      */
     private BufferedImage readImage(InputStream imageStream, String imagePath) throws IOException {
-<span class="fc bfc" id="L131" title="All 2 branches covered.">        if (isSvgPath(imagePath)) {</span>
-<span class="fc" id="L132">            return readSvgImage(imageStream, imagePath);</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">        if (isSvgPath(imagePath)) {</span>
+<span class="fc" id="L133">            return readSvgImage(imageStream, imagePath);</span>
         }
-<span class="fc" id="L134">        return ImageIO.read(imageStream);</span>
+<span class="fc" id="L135">        return ImageIO.read(imageStream);</span>
     }
 
     /**
@@ -143,7 +144,7 @@ public class SpriteImageBuilder {
      * @return true, if is SVG path
      */
     private boolean isSvgPath(String imagePath) {
-<span class="fc" id="L146">        return imagePath.toLowerCase(Locale.ENGLISH).endsWith(&quot;.svg&quot;);</span>
+<span class="fc" id="L147">        return imagePath.toLowerCase(Locale.ENGLISH).endsWith(&quot;.svg&quot;);</span>
     }
 
     /**
@@ -160,12 +161,12 @@ public class SpriteImageBuilder {
      *             Signals that an I/O exception has occurred.
      */
     private BufferedImage readSvgImage(InputStream imageStream, String imagePath) throws IOException {
-<span class="fc" id="L163">        final BufferedImageTranscoder transcoder = new BufferedImageTranscoder();</span>
+<span class="fc" id="L164">        final BufferedImageTranscoder transcoder = new BufferedImageTranscoder();</span>
         try {
-<span class="fc" id="L165">            transcoder.transcode(new TranscoderInput(imageStream), null);</span>
-<span class="fc" id="L166">            return transcoder.getImage();</span>
-<span class="nc" id="L167">        } catch (TranscoderException e) {</span>
-<span class="nc" id="L168">            throw new IOException(&quot;Cannot read SVG input file: &quot; + imagePath, e);</span>
+<span class="fc" id="L166">            transcoder.transcode(new TranscoderInput(imageStream), null);</span>
+<span class="fc" id="L167">            return transcoder.getImage();</span>
+<span class="nc" id="L168">        } catch (TranscoderException e) {</span>
+<span class="nc" id="L169">            throw new IOException(&quot;Cannot read SVG input file: &quot; + imagePath, e);</span>
         }
     }
 
@@ -186,55 +187,55 @@ public class SpriteImageBuilder {
             SpriteImageOccurrence spriteImageOccurrence,
             Collection&lt;SpriteReferenceOccurrence&gt; spriteReferenceOccurrences) throws IOException {
         // Load images into memory. TODO: impose some limit here?
-<span class="fc" id="L189">        final Map&lt;SpriteReferenceOccurrence, BufferedImage&gt; images = new LinkedHashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L190" title="All 2 branches covered.">        for (final SpriteReferenceOccurrence spriteReferenceOccurrence : spriteReferenceOccurrences) {</span>
-<span class="fc" id="L191">            messageLog.setCssFile(spriteReferenceOccurrence.cssFile);</span>
-<span class="fc" id="L192">            messageLog.setLine(spriteReferenceOccurrence.line);</span>
+<span class="fc" id="L190">        final Map&lt;SpriteReferenceOccurrence, BufferedImage&gt; images = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">        for (final SpriteReferenceOccurrence spriteReferenceOccurrence : spriteReferenceOccurrences) {</span>
+<span class="fc" id="L192">            messageLog.setCssFile(spriteReferenceOccurrence.cssFile);</span>
+<span class="fc" id="L193">            messageLog.setLine(spriteReferenceOccurrence.line);</span>
 
-<span class="fc" id="L194">            final String realImagePath = resourceHandler.getResourcePath(spriteReferenceOccurrence.cssFile,</span>
+<span class="fc" id="L195">            final String realImagePath = resourceHandler.getResourcePath(spriteReferenceOccurrence.cssFile,</span>
                     spriteReferenceOccurrence.imagePath);
 
-<span class="fc" id="L197">            try (InputStream is = resourceHandler.getResourceAsInputStream(realImagePath)) {</span>
+<span class="fc" id="L198">            try (InputStream is = resourceHandler.getResourceAsInputStream(realImagePath)) {</span>
 
                 // Load image
-<span class="pc bpc" id="L200" title="1 of 2 branches missed.">                if (is == null) {</span>
-<span class="nc" id="L201">                    messageLog.warning(MessageType.CANNOT_NOT_LOAD_IMAGE, realImagePath,</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">                if (is == null) {</span>
+<span class="nc" id="L202">                    messageLog.warning(MessageType.CANNOT_NOT_LOAD_IMAGE, realImagePath,</span>
                             CANNOT_READ_INPUT_FILE_MESSAGE);
-<span class="nc" id="L203">                    continue;</span>
+<span class="nc" id="L204">                    continue;</span>
                 }
-<span class="fc" id="L205">                messageLog.info(MessageType.READING_IMAGE, realImagePath);</span>
-<span class="fc" id="L206">                final BufferedImage image = readImage(is, realImagePath);</span>
-<span class="fc bfc" id="L207" title="All 2 branches covered.">                if (image != null) {</span>
-<span class="fc" id="L208">                    images.put(spriteReferenceOccurrence, image);</span>
+<span class="fc" id="L206">                messageLog.info(MessageType.READING_IMAGE, realImagePath);</span>
+<span class="fc" id="L207">                final BufferedImage image = readImage(is, realImagePath);</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">                if (image != null) {</span>
+<span class="fc" id="L209">                    images.put(spriteReferenceOccurrence, image);</span>
                 } else {
-<span class="fc" id="L210">                    messageLog.warning(MessageType.UNSUPPORTED_INDIVIDUAL_IMAGE_FORMAT, realImagePath);</span>
+<span class="fc" id="L211">                    messageLog.warning(MessageType.UNSUPPORTED_INDIVIDUAL_IMAGE_FORMAT, realImagePath);</span>
                 }
-<span class="pc bnc" id="L212" title="All 2 branches missed.">            } catch (final IOException e) {</span>
+<span class="pc bnc" id="L213" title="All 2 branches missed.">            } catch (final IOException e) {</span>
                 final String errorMessage;
-<span class="pc bpc" id="L214" title="5 of 6 branches missed.">                if (isSvgPath(realImagePath) &amp;&amp; e.getMessage() != null &amp;&amp; !e.getMessage().isBlank()) {</span>
-<span class="nc" id="L215">                    errorMessage = e.getMessage();</span>
+<span class="pc bpc" id="L215" title="5 of 6 branches missed.">                if (isSvgPath(realImagePath) &amp;&amp; e.getMessage() != null &amp;&amp; !e.getMessage().isBlank()) {</span>
+<span class="nc" id="L216">                    errorMessage = e.getMessage();</span>
                 } else {
-<span class="fc" id="L217">                    errorMessage = CANNOT_READ_INPUT_FILE_MESSAGE;</span>
+<span class="fc" id="L218">                    errorMessage = CANNOT_READ_INPUT_FILE_MESSAGE;</span>
                 }
-<span class="fc" id="L219">                messageLog.warning(MessageType.CANNOT_NOT_LOAD_IMAGE, realImagePath, errorMessage);</span>
-<span class="fc" id="L220">                continue;</span>
-<span class="fc" id="L221">            }</span>
+<span class="fc" id="L220">                messageLog.warning(MessageType.CANNOT_NOT_LOAD_IMAGE, realImagePath, errorMessage);</span>
+<span class="fc" id="L221">                continue;</span>
+<span class="fc" id="L222">            }</span>
 
-<span class="fc" id="L223">            messageLog.setCssFile(null);</span>
-<span class="fc" id="L224">        }</span>
+<span class="fc" id="L224">            messageLog.setCssFile(null);</span>
+<span class="fc" id="L225">        }</span>
 
         // Build the sprite image bitmap
-<span class="fc" id="L227">        final SpriteImage spriteImage = SpriteImageBuilder.buildSpriteImage(spriteImageOccurrence, images, messageLog);</span>
-<span class="fc bfc" id="L228" title="All 2 branches covered.">        if (spriteImage == null) {</span>
-<span class="fc" id="L229">            return Map.of();</span>
+<span class="fc" id="L228">        final SpriteImage spriteImage = SpriteImageBuilder.buildSpriteImage(spriteImageOccurrence, images, messageLog);</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">        if (spriteImage == null) {</span>
+<span class="fc" id="L230">            return Map.of();</span>
         }
 
         // Render the sprite into the required formats, perform quantization if needed
-<span class="fc" id="L233">        final BufferedImage[] mergedImages = spriteImageRenderer.render(spriteImage);</span>
+<span class="fc" id="L234">        final BufferedImage[] mergedImages = spriteImageRenderer.render(spriteImage);</span>
 
-<span class="fc" id="L235">        writeSprite(spriteImage, mergedImages[0]);</span>
+<span class="fc" id="L236">        writeSprite(spriteImage, mergedImages[0]);</span>
 
-<span class="fc" id="L237">        return spriteImage.spriteReferenceReplacements;</span>
+<span class="fc" id="L238">        return spriteImage.spriteReferenceReplacements;</span>
     }
 
     /**
@@ -249,48 +250,48 @@ public class SpriteImageBuilder {
      *             Signals that an I/O exception has occurred.
      */
     private void writeSprite(SpriteImage spriteImage, final BufferedImage mergedImage) throws IOException {
-<span class="fc" id="L252">        final SpriteImageOccurrence spriteImageOccurrence = spriteImage.spriteImageOccurrence;</span>
-<span class="fc" id="L253">        final SpriteImageDirective spriteImageDirective = spriteImageOccurrence.spriteImageDirective;</span>
+<span class="fc" id="L253">        final SpriteImageOccurrence spriteImageOccurrence = spriteImage.spriteImageOccurrence;</span>
+<span class="fc" id="L254">        final SpriteImageDirective spriteImageDirective = spriteImageOccurrence.spriteImageDirective;</span>
 
         // Write the image to a byte array first. We need the data to compute an sha512 hash.
-<span class="fc" id="L256">        final ByteArrayOutputStream spriteImageByteArrayOutputStream = new ByteArrayOutputStream();</span>
+<span class="fc" id="L257">        final ByteArrayOutputStream spriteImageByteArrayOutputStream = new ByteArrayOutputStream();</span>
 
         // If writing to a JPEG, we need to make a 3-byte-encoded image
         final BufferedImage imageToWrite;
-<span class="pc bpc" id="L260" title="1 of 2 branches missed.">        if (SpriteImageFormat.JPG.equals(spriteImageDirective.format)) {</span>
-<span class="nc" id="L261">            imageToWrite = new BufferedImage(mergedImage.getWidth(), mergedImage.getHeight(),</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">        if (SpriteImageFormat.JPG.equals(spriteImageDirective.format)) {</span>
+<span class="fc" id="L262">            imageToWrite = new BufferedImage(mergedImage.getWidth(), mergedImage.getHeight(),</span>
                     BufferedImage.TYPE_3BYTE_BGR);
-<span class="nc" id="L263">            BufferedImageUtils.drawImage(mergedImage, imageToWrite, 0, 0);</span>
+<span class="fc" id="L264">            BufferedImageUtils.drawImage(mergedImage, imageToWrite, 0, 0);</span>
         } else {
-<span class="fc" id="L265">            imageToWrite = mergedImage;</span>
+<span class="fc" id="L266">            imageToWrite = mergedImage;</span>
         }
 
         try {
-<span class="fc" id="L269">            ImageIO.write(imageToWrite, spriteImageDirective.format.toString(), spriteImageByteArrayOutputStream);</span>
-<span class="nc" id="L270">        } catch (IOException e) {</span>
+<span class="fc" id="L270">            ImageIO.write(imageToWrite, spriteImageDirective.format.toString(), spriteImageByteArrayOutputStream);</span>
+<span class="nc" id="L271">        } catch (IOException e) {</span>
             // Unlikely to happen.
-<span class="nc" id="L272">            messageLog.warning(MessageType.CANNOT_WRITE_SPRITE_IMAGE, spriteImageDirective.imagePath, e.getMessage());</span>
-<span class="fc" id="L273">        }</span>
+<span class="nc" id="L273">            messageLog.warning(MessageType.CANNOT_WRITE_SPRITE_IMAGE, spriteImageDirective.imagePath, e.getMessage());</span>
+<span class="fc" id="L274">        }</span>
 
         // Build file name
-<span class="fc" id="L276">        byte[] spriteImageBytes = spriteImageByteArrayOutputStream.toByteArray();</span>
-<span class="fc" id="L277">        String resolvedImagePath = spriteImage.resolveImagePath(spriteImageBytes, timestamp.toString());</span>
-<span class="fc bfc" id="L278" title="All 2 branches covered.">        if (resolvedImagePath.indexOf('?') &gt;= 0) {</span>
-<span class="fc" id="L279">            resolvedImagePath = resolvedImagePath.substring(0, resolvedImagePath.indexOf('?'));</span>
+<span class="fc" id="L277">        byte[] spriteImageBytes = spriteImageByteArrayOutputStream.toByteArray();</span>
+<span class="fc" id="L278">        String resolvedImagePath = spriteImage.resolveImagePath(spriteImageBytes, timestamp.toString());</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">        if (resolvedImagePath.indexOf('?') &gt;= 0) {</span>
+<span class="fc" id="L280">            resolvedImagePath = resolvedImagePath.substring(0, resolvedImagePath.indexOf('?'));</span>
         }
 
         // Save the image to the disk
-<span class="fc" id="L283">        final String mergedImageFile = getImageFile(spriteImageOccurrence.cssFile, resolvedImagePath);</span>
+<span class="fc" id="L284">        final String mergedImageFile = getImageFile(spriteImageOccurrence.cssFile, resolvedImagePath);</span>
 
-<span class="fc" id="L285">        try (OutputStream spriteImageOutputStream = resourceHandler.getResourceAsOutputStream(mergedImageFile)) {</span>
-<span class="fc" id="L286">            messageLog.info(MessageType.WRITING_SPRITE_IMAGE, mergedImage.getWidth(), mergedImage.getHeight(),</span>
+<span class="fc" id="L286">        try (OutputStream spriteImageOutputStream = resourceHandler.getResourceAsOutputStream(mergedImageFile)) {</span>
+<span class="fc" id="L287">            messageLog.info(MessageType.WRITING_SPRITE_IMAGE, mergedImage.getWidth(), mergedImage.getHeight(),</span>
                     spriteImageDirective.spriteId, mergedImageFile);
 
-<span class="fc" id="L289">            spriteImageOutputStream.write(spriteImageBytes);</span>
-<span class="nc" id="L290">        } catch (final IOException e) {</span>
-<span class="nc" id="L291">            messageLog.warning(MessageType.CANNOT_WRITE_SPRITE_IMAGE, mergedImageFile, e.getMessage());</span>
-<span class="fc" id="L292">        }</span>
-<span class="fc" id="L293">    }</span>
+<span class="fc" id="L290">            spriteImageOutputStream.write(spriteImageBytes);</span>
+<span class="nc" id="L291">        } catch (final IOException e) {</span>
+<span class="nc" id="L292">            messageLog.warning(MessageType.CANNOT_WRITE_SPRITE_IMAGE, mergedImageFile, e.getMessage());</span>
+<span class="fc" id="L293">        }</span>
+<span class="fc" id="L294">    }</span>
 
     /**
      * Computes the image path. If the imagePath is relative, it's taken relative to the cssFile. If imagePath is
@@ -305,13 +306,13 @@ public class SpriteImageBuilder {
      */
     String getImageFile(String cssFile, String imagePath) {
         // Absolute path resolution is done by resourceHandler
-<span class="fc" id="L308">        final String path = resourceHandler.getResourcePath(cssFile, imagePath);</span>
+<span class="fc" id="L309">        final String path = resourceHandler.getResourcePath(cssFile, imagePath);</span>
 
         // Just handle the root directory changing
-<span class="fc bfc" id="L311" title="All 4 branches covered.">        if (!imagePath.startsWith(&quot;/&quot;) &amp;&amp; parameters.hasOutputDir()) {</span>
-<span class="fc" id="L312">            return FileUtils.changeRoot(path, parameters.getRootDir(), parameters.getOutputDir());</span>
+<span class="fc bfc" id="L312" title="All 4 branches covered.">        if (!imagePath.startsWith(&quot;/&quot;) &amp;&amp; parameters.hasOutputDir()) {</span>
+<span class="fc" id="L313">            return FileUtils.changeRoot(path, parameters.getRootDir(), parameters.getOutputDir());</span>
         }
-<span class="fc" id="L314">        return path;</span>
+<span class="fc" id="L315">        return path;</span>
     }
 
     /**
@@ -329,81 +330,81 @@ public class SpriteImageBuilder {
     static SpriteImage buildSpriteImage(SpriteImageOccurrence spriteImageOccurrence,
             Map&lt;SpriteReferenceOccurrence, BufferedImage&gt; images, MessageLog messageLog) {
         // First find the least common multiple of the images with 'repeat' alignment
-<span class="fc" id="L332">        final SpriteImageLayout layout = spriteImageOccurrence.spriteImageDirective.layout;</span>
-<span class="fc" id="L333">        final float spriteScale = spriteImageOccurrence.spriteImageDirective.scaleRatio;</span>
-<span class="fc" id="L334">        final int leastCommonMultiple = SpriteImageBuilder.calculateLeastCommonMultiple(images, layout);</span>
+<span class="fc" id="L333">        final SpriteImageLayout layout = spriteImageOccurrence.spriteImageDirective.layout;</span>
+<span class="fc" id="L334">        final float spriteScale = spriteImageOccurrence.spriteImageDirective.scaleRatio;</span>
+<span class="fc" id="L335">        final int leastCommonMultiple = SpriteImageBuilder.calculateLeastCommonMultiple(images, layout);</span>
 
         // Compute sprite dimension (width for vertical, height for horizontal sprites)
-<span class="fc" id="L337">        final boolean vertical = layout.equals(SpriteImageLayout.VERTICAL);</span>
-<span class="fc" id="L338">        int dimension = leastCommonMultiple;</span>
-<span class="fc bfc" id="L339" title="All 2 branches covered.">        for (final Map.Entry&lt;SpriteReferenceOccurrence, BufferedImage&gt; entry : images.entrySet()) {</span>
-<span class="fc" id="L340">            final BufferedImage image = entry.getValue();</span>
-<span class="fc" id="L341">            final SpriteReferenceOccurrence spriteReferenceOccurrence = entry.getKey();</span>
+<span class="fc" id="L338">        final boolean vertical = layout.equals(SpriteImageLayout.VERTICAL);</span>
+<span class="fc" id="L339">        int dimension = leastCommonMultiple;</span>
+<span class="fc bfc" id="L340" title="All 2 branches covered.">        for (final Map.Entry&lt;SpriteReferenceOccurrence, BufferedImage&gt; entry : images.entrySet()) {</span>
+<span class="fc" id="L341">            final BufferedImage image = entry.getValue();</span>
+<span class="fc" id="L342">            final SpriteReferenceOccurrence spriteReferenceOccurrence = entry.getKey();</span>
 
             // Compute dimensions
-<span class="fc bfc" id="L344" title="All 2 branches covered.">            dimension = Math.max(dimension, vertical ? spriteReferenceOccurrence.getRequiredWidth(image, layout)</span>
-<span class="fc" id="L345">                    : spriteReferenceOccurrence.getRequiredHeight(image, layout));</span>
-<span class="fc" id="L346">        }</span>
+<span class="fc bfc" id="L345" title="All 2 branches covered.">            dimension = Math.max(dimension, vertical ? spriteReferenceOccurrence.getRequiredWidth(image, layout)</span>
+<span class="fc" id="L346">                    : spriteReferenceOccurrence.getRequiredHeight(image, layout));</span>
+<span class="fc" id="L347">        }</span>
 
         // Correct for least common multiple
-<span class="fc bfc" id="L349" title="All 2 branches covered.">        if (dimension % leastCommonMultiple != 0) {</span>
-<span class="fc" id="L350">            dimension += leastCommonMultiple - dimension % leastCommonMultiple;</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">        if (dimension % leastCommonMultiple != 0) {</span>
+<span class="fc" id="L351">            dimension += leastCommonMultiple - dimension % leastCommonMultiple;</span>
         }
 
         // Compute the other sprite dimension.
-<span class="fc" id="L354">        int currentOffset = 0;</span>
-<span class="fc" id="L355">        final Map&lt;SpriteReferenceOccurrence, SpriteReferenceReplacement&gt; spriteReplacements = new LinkedHashMap&lt;&gt;();</span>
-<span class="fc" id="L356">        final Map&lt;BufferedImageEqualsWrapper, Integer&gt; renderedImageToOffset = new LinkedHashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L357" title="All 2 branches covered.">        for (final Map.Entry&lt;SpriteReferenceOccurrence, BufferedImage&gt; entry : images.entrySet()) {</span>
-<span class="fc" id="L358">            final SpriteReferenceOccurrence spriteReferenceOccurrence = entry.getKey();</span>
-<span class="fc" id="L359">            final BufferedImage image = entry.getValue();</span>
+<span class="fc" id="L355">        int currentOffset = 0;</span>
+<span class="fc" id="L356">        final Map&lt;SpriteReferenceOccurrence, SpriteReferenceReplacement&gt; spriteReplacements = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L357">        final Map&lt;BufferedImageEqualsWrapper, Integer&gt; renderedImageToOffset = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">        for (final Map.Entry&lt;SpriteReferenceOccurrence, BufferedImage&gt; entry : images.entrySet()) {</span>
+<span class="fc" id="L359">            final SpriteReferenceOccurrence spriteReferenceOccurrence = entry.getKey();</span>
+<span class="fc" id="L360">            final BufferedImage image = entry.getValue();</span>
 
-<span class="fc" id="L361">            final BufferedImage rendered = spriteReferenceOccurrence.render(image, layout, dimension);</span>
-<span class="fc" id="L362">            final BufferedImageEqualsWrapper imageWrapper = new BufferedImageEqualsWrapper(rendered);</span>
-<span class="fc" id="L363">            Integer imageOffset = renderedImageToOffset.get(imageWrapper);</span>
-<span class="fc bfc" id="L364" title="All 2 branches covered.">            if (imageOffset == null) {</span>
+<span class="fc" id="L362">            final BufferedImage rendered = spriteReferenceOccurrence.render(image, layout, dimension);</span>
+<span class="fc" id="L363">            final BufferedImageEqualsWrapper imageWrapper = new BufferedImageEqualsWrapper(rendered);</span>
+<span class="fc" id="L364">            Integer imageOffset = renderedImageToOffset.get(imageWrapper);</span>
+<span class="fc bfc" id="L365" title="All 2 branches covered.">            if (imageOffset == null) {</span>
                 // Draw a new image
-<span class="fc" id="L366">                imageOffset = currentOffset;</span>
-<span class="fc" id="L367">                renderedImageToOffset.put(imageWrapper, imageOffset);</span>
-<span class="fc bfc" id="L368" title="All 2 branches covered.">                currentOffset += vertical ? rendered.getHeight() : rendered.getWidth();</span>
+<span class="fc" id="L367">                imageOffset = currentOffset;</span>
+<span class="fc" id="L368">                renderedImageToOffset.put(imageWrapper, imageOffset);</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">                currentOffset += vertical ? rendered.getHeight() : rendered.getWidth();</span>
             }
 
-<span class="fc" id="L371">            final float scaledImageWidth = spriteReferenceOccurrence.getRequiredWidth(image, layout) / spriteScale;</span>
-<span class="fc" id="L372">            final float scaledImageHeight = spriteReferenceOccurrence.getRequiredHeight(image, layout) / spriteScale;</span>
-<span class="fc bfc" id="L373" title="All 2 branches covered.">            if (Math.round(scaledImageWidth) != scaledImageWidth</span>
-<span class="pc bpc" id="L374" title="1 of 2 branches missed.">                    || Math.round(scaledImageHeight) != scaledImageHeight) {</span>
-<span class="fc" id="L375">                messageLog.warning(MessageType.IMAGE_FRACTIONAL_SCALE_VALUE, spriteReferenceOccurrence.imagePath,</span>
-<span class="fc" id="L376">                        scaledImageWidth, scaledImageHeight);</span>
+<span class="fc" id="L372">            final float scaledImageWidth = spriteReferenceOccurrence.getRequiredWidth(image, layout) / spriteScale;</span>
+<span class="fc" id="L373">            final float scaledImageHeight = spriteReferenceOccurrence.getRequiredHeight(image, layout) / spriteScale;</span>
+<span class="fc bfc" id="L374" title="All 2 branches covered.">            if (Math.round(scaledImageWidth) != scaledImageWidth</span>
+<span class="pc bpc" id="L375" title="1 of 2 branches missed.">                    || Math.round(scaledImageHeight) != scaledImageHeight) {</span>
+<span class="fc" id="L376">                messageLog.warning(MessageType.IMAGE_FRACTIONAL_SCALE_VALUE, spriteReferenceOccurrence.imagePath,</span>
+<span class="fc" id="L377">                        scaledImageWidth, scaledImageHeight);</span>
             }
 
-<span class="fc" id="L379">            final int adjustedImageOffset = Math.round(imageOffset / spriteScale);</span>
-<span class="fc" id="L380">            spriteReplacements.put(spriteReferenceOccurrence,</span>
-<span class="fc" id="L381">                    spriteReferenceOccurrence.buildReplacement(layout, adjustedImageOffset));</span>
-<span class="fc" id="L382">        }</span>
+<span class="fc" id="L380">            final int adjustedImageOffset = Math.round(imageOffset / spriteScale);</span>
+<span class="fc" id="L381">            spriteReplacements.put(spriteReferenceOccurrence,</span>
+<span class="fc" id="L382">                    spriteReferenceOccurrence.buildReplacement(layout, adjustedImageOffset));</span>
+<span class="fc" id="L383">        }</span>
 
         // Render the sprite image and build sprite reference replacements
-<span class="fc bfc" id="L385" title="All 2 branches covered.">        final int spriteWidth = vertical ? dimension : currentOffset;</span>
-<span class="fc bfc" id="L386" title="All 2 branches covered.">        final int spriteHeight = vertical ? currentOffset : dimension;</span>
-<span class="pc bpc" id="L387" title="1 of 4 branches missed.">        if (spriteWidth == 0 || spriteHeight == 0) {</span>
-<span class="fc" id="L388">            return null;</span>
+<span class="fc bfc" id="L386" title="All 2 branches covered.">        final int spriteWidth = vertical ? dimension : currentOffset;</span>
+<span class="fc bfc" id="L387" title="All 2 branches covered.">        final int spriteHeight = vertical ? currentOffset : dimension;</span>
+<span class="pc bpc" id="L388" title="1 of 4 branches missed.">        if (spriteWidth == 0 || spriteHeight == 0) {</span>
+<span class="fc" id="L389">            return null;</span>
         }
 
-<span class="fc" id="L391">        final float scaledWidth = spriteWidth / spriteScale;</span>
-<span class="fc" id="L392">        final float scaledHeight = spriteHeight / spriteScale;</span>
-<span class="pc bpc" id="L393" title="1 of 4 branches missed.">        if (Math.round(scaledWidth) != scaledWidth || Math.round(scaledHeight) != scaledHeight) {</span>
-<span class="fc" id="L394">            messageLog.warning(MessageType.FRACTIONAL_SCALE_VALUE, spriteImageOccurrence.spriteImageDirective.spriteId,</span>
-<span class="fc" id="L395">                    scaledWidth, scaledHeight);</span>
+<span class="fc" id="L392">        final float scaledWidth = spriteWidth / spriteScale;</span>
+<span class="fc" id="L393">        final float scaledHeight = spriteHeight / spriteScale;</span>
+<span class="pc bpc" id="L394" title="1 of 4 branches missed.">        if (Math.round(scaledWidth) != scaledWidth || Math.round(scaledHeight) != scaledHeight) {</span>
+<span class="fc" id="L395">            messageLog.warning(MessageType.FRACTIONAL_SCALE_VALUE, spriteImageOccurrence.spriteImageDirective.spriteId,</span>
+<span class="fc" id="L396">                    scaledWidth, scaledHeight);</span>
         }
 
-<span class="fc" id="L398">        final BufferedImage sprite = new BufferedImage(spriteWidth, spriteHeight, BufferedImage.TYPE_4BYTE_ABGR);</span>
+<span class="fc" id="L399">        final BufferedImage sprite = new BufferedImage(spriteWidth, spriteHeight, BufferedImage.TYPE_4BYTE_ABGR);</span>
 
-<span class="fc bfc" id="L400" title="All 2 branches covered.">        for (final Map.Entry&lt;BufferedImageEqualsWrapper, Integer&gt; entry : renderedImageToOffset.entrySet()) {</span>
+<span class="fc bfc" id="L401" title="All 2 branches covered.">        for (final Map.Entry&lt;BufferedImageEqualsWrapper, Integer&gt; entry : renderedImageToOffset.entrySet()) {</span>
 
-<span class="fc bfc" id="L402" title="All 2 branches covered.">            BufferedImageUtils.drawImage(entry.getKey().image, sprite, vertical ? 0 : entry.getValue(),</span>
-<span class="fc bfc" id="L403" title="All 2 branches covered.">                    vertical ? entry.getValue() : 0);</span>
-<span class="fc" id="L404">        }</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered.">            BufferedImageUtils.drawImage(entry.getKey().image, sprite, vertical ? 0 : entry.getValue(),</span>
+<span class="fc bfc" id="L404" title="All 2 branches covered.">                    vertical ? entry.getValue() : 0);</span>
+<span class="fc" id="L405">        }</span>
 
-<span class="fc" id="L406">        return new SpriteImage(sprite, spriteImageOccurrence, spriteReplacements, spriteWidth, spriteHeight,</span>
+<span class="fc" id="L407">        return new SpriteImage(sprite, spriteImageOccurrence, spriteReplacements, spriteWidth, spriteHeight,</span>
                 spriteScale);
     }
 
@@ -419,22 +420,22 @@ public class SpriteImageBuilder {
      */
     static int calculateLeastCommonMultiple(Map&lt;SpriteReferenceOccurrence, BufferedImage&gt; images,
             SpriteImageLayout layout) {
-<span class="fc" id="L422">        int leastCommonMultiple = 1;</span>
-<span class="fc bfc" id="L423" title="All 2 branches covered.">        for (final Map.Entry&lt;SpriteReferenceOccurrence, BufferedImage&gt; entry : images.entrySet()) {</span>
-<span class="fc" id="L424">            final BufferedImage image = entry.getValue();</span>
-<span class="fc" id="L425">            final SpriteReferenceOccurrence spriteReferenceOccurrence = entry.getKey();</span>
-<span class="pc bpc" id="L426" title="1 of 2 branches missed.">            if (image != null &amp;&amp; SpriteAlignment.REPEAT</span>
-<span class="fc bfc" id="L427" title="All 2 branches covered.">                    .equals(spriteReferenceOccurrence.spriteReferenceDirective.spriteLayoutProperties.alignment)) {</span>
-<span class="fc bfc" id="L428" title="All 2 branches covered.">                if (SpriteImageLayout.VERTICAL.equals(layout)) {</span>
-<span class="fc" id="L429">                    leastCommonMultiple = ArithmeticUtils.lcm(leastCommonMultiple,</span>
-<span class="fc" id="L430">                            spriteReferenceOccurrence.getRequiredWidth(image, layout));</span>
+<span class="fc" id="L423">        int leastCommonMultiple = 1;</span>
+<span class="fc bfc" id="L424" title="All 2 branches covered.">        for (final Map.Entry&lt;SpriteReferenceOccurrence, BufferedImage&gt; entry : images.entrySet()) {</span>
+<span class="fc" id="L425">            final BufferedImage image = entry.getValue();</span>
+<span class="fc" id="L426">            final SpriteReferenceOccurrence spriteReferenceOccurrence = entry.getKey();</span>
+<span class="pc bpc" id="L427" title="1 of 2 branches missed.">            if (image != null &amp;&amp; SpriteAlignment.REPEAT</span>
+<span class="fc bfc" id="L428" title="All 2 branches covered.">                    .equals(spriteReferenceOccurrence.spriteReferenceDirective.spriteLayoutProperties.alignment)) {</span>
+<span class="fc bfc" id="L429" title="All 2 branches covered.">                if (SpriteImageLayout.VERTICAL.equals(layout)) {</span>
+<span class="fc" id="L430">                    leastCommonMultiple = ArithmeticUtils.lcm(leastCommonMultiple,</span>
+<span class="fc" id="L431">                            spriteReferenceOccurrence.getRequiredWidth(image, layout));</span>
                 } else {
-<span class="fc" id="L432">                    leastCommonMultiple = ArithmeticUtils.lcm(leastCommonMultiple,</span>
-<span class="fc" id="L433">                            spriteReferenceOccurrence.getRequiredHeight(image, layout));</span>
+<span class="fc" id="L433">                    leastCommonMultiple = ArithmeticUtils.lcm(leastCommonMultiple,</span>
+<span class="fc" id="L434">                            spriteReferenceOccurrence.getRequiredHeight(image, layout));</span>
                 }
             }
-<span class="fc" id="L436">        }</span>
-<span class="fc" id="L437">        return leastCommonMultiple;</span>
+<span class="fc" id="L437">        }</span>
+<span class="fc" id="L438">        return leastCommonMultiple;</span>
     }
 
     /**
@@ -447,13 +448,13 @@ public class SpriteImageBuilder {
      */
     static Map&lt;Integer, SpriteReferenceReplacement&gt; getSpriteReplacementsByLineNumber(
             Collection&lt;SpriteReferenceReplacement&gt; spriteReferenceReplacements) {
-<span class="fc" id="L450">        final Map&lt;Integer, SpriteReferenceReplacement&gt; result = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L451">        final Map&lt;Integer, SpriteReferenceReplacement&gt; result = new HashMap&lt;&gt;();</span>
 
-<span class="fc bfc" id="L452" title="All 2 branches covered.">        for (final SpriteReferenceReplacement spriteReferenceReplacement : spriteReferenceReplacements) {</span>
-<span class="fc" id="L453">            result.put(spriteReferenceReplacement.spriteReferenceOccurrence.line, spriteReferenceReplacement);</span>
-<span class="fc" id="L454">        }</span>
+<span class="fc bfc" id="L453" title="All 2 branches covered.">        for (final SpriteReferenceReplacement spriteReferenceReplacement : spriteReferenceReplacements) {</span>
+<span class="fc" id="L454">            result.put(spriteReferenceReplacement.spriteReferenceOccurrence.line, spriteReferenceReplacement);</span>
+<span class="fc" id="L455">        }</span>
 
-<span class="fc" id="L456">        return result;</span>
+<span class="fc" id="L457">        return result;</span>
     }
 
     /**
@@ -466,13 +467,13 @@ public class SpriteImageBuilder {
      */
     static Map&lt;Integer, SpriteImageOccurrence&gt; getSpriteImageOccurrencesByLineNumber(
             Collection&lt;SpriteImageOccurrence&gt; spriteImageOccurrences) {
-<span class="fc" id="L469">        final Map&lt;Integer, SpriteImageOccurrence&gt; result = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L470">        final Map&lt;Integer, SpriteImageOccurrence&gt; result = new HashMap&lt;&gt;();</span>
 
-<span class="fc bfc" id="L471" title="All 2 branches covered.">        for (final SpriteImageOccurrence spriteImageOccurrence : spriteImageOccurrences) {</span>
-<span class="fc" id="L472">            result.put(spriteImageOccurrence.line, spriteImageOccurrence);</span>
-<span class="fc" id="L473">        }</span>
+<span class="fc bfc" id="L472" title="All 2 branches covered.">        for (final SpriteImageOccurrence spriteImageOccurrence : spriteImageOccurrences) {</span>
+<span class="fc" id="L473">            result.put(spriteImageOccurrence.line, spriteImageOccurrence);</span>
+<span class="fc" id="L474">        }</span>
 
-<span class="fc" id="L475">        return result;</span>
+<span class="fc" id="L476">        return result;</span>
     }
 
     /**
@@ -483,24 +484,30 @@ public class SpriteImageBuilder {
         /** The image. */
         private BufferedImage image;
 
+        /**
+         * Instantiates a new buffered image transcoder.
+         */
+        private BufferedImageTranscoder() {
+        }
+
         @Override
         public BufferedImage createImage(int width, int height) {
             // Preserve full alpha information from SVG content for downstream sprite composition.
-<span class="fc" id="L489">            return new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);</span>
+<span class="fc" id="L496">            return new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);</span>
         }
 
         @Override
         public void writeImage(BufferedImage image, TranscoderOutput output) {
-<span class="fc" id="L494">            this.image = image;</span>
-<span class="fc" id="L495">        }</span>
+<span class="fc" id="L501">            this.image = image;</span>
+<span class="fc" id="L502">        }</span>
 
         /**
          * Gets the image.
          *
          * @return the image
          */
-        public BufferedImage getImage() {
-<span class="fc" id="L503">            return image;</span>
+        private BufferedImage getImage() {
+<span class="fc" id="L510">            return image;</span>
         }
     }
 
@@ -519,57 +526,57 @@ public class SpriteImageBuilder {
          * @param image
          *            the image
          */
-<span class="fc" id="L522">        BufferedImageEqualsWrapper(BufferedImage image) {</span>
-<span class="fc" id="L523">            this.image = image;</span>
-<span class="fc" id="L524">        }</span>
+<span class="fc" id="L529">        BufferedImageEqualsWrapper(BufferedImage image) {</span>
+<span class="fc" id="L530">            this.image = image;</span>
+<span class="fc" id="L531">        }</span>
 
         @Override
         public boolean equals(Object obj) {
-<span class="pc bpc" id="L528" title="1 of 2 branches missed.">            if (!(obj instanceof BufferedImageEqualsWrapper)) {</span>
-<span class="nc" id="L529">                return false;</span>
+<span class="fc bfc" id="L535" title="All 2 branches covered.">            if (!(obj instanceof BufferedImageEqualsWrapper)) {</span>
+<span class="fc" id="L536">                return false;</span>
             }
 
-<span class="pc bpc" id="L532" title="1 of 2 branches missed.">            if (obj == this) {</span>
-<span class="nc" id="L533">                return true;</span>
+<span class="fc bfc" id="L539" title="All 2 branches covered.">            if (obj == this) {</span>
+<span class="fc" id="L540">                return true;</span>
             }
 
-<span class="fc" id="L536">            final BufferedImage other = ((BufferedImageEqualsWrapper) obj).image;</span>
+<span class="fc" id="L543">            final BufferedImage other = ((BufferedImageEqualsWrapper) obj).image;</span>
 
-<span class="pc bpc" id="L538" title="2 of 4 branches missed.">            boolean equal = other.getWidth() == image.getWidth() &amp;&amp; other.getHeight() == image.getHeight()</span>
-<span class="pc bpc" id="L539" title="1 of 2 branches missed.">                    &amp;&amp; other.getType() == image.getType();</span>
+<span class="pc bpc" id="L545" title="1 of 4 branches missed.">            boolean equal = other.getWidth() == image.getWidth() &amp;&amp; other.getHeight() == image.getHeight()</span>
+<span class="fc bfc" id="L546" title="All 2 branches covered.">                    &amp;&amp; other.getType() == image.getType();</span>
 
-<span class="pc bpc" id="L541" title="1 of 2 branches missed.">            if (equal) {</span>
-<span class="fc bfc" id="L542" title="All 2 branches covered.">                for (int y = 0; y &lt; image.getHeight(); y++) {</span>
-<span class="fc bfc" id="L543" title="All 2 branches covered.">                    for (int x = 0; x &lt; image.getWidth(); x++) {</span>
-<span class="fc bfc" id="L544" title="All 2 branches covered.">                        if (ignoreFullTransparency(image.getRGB(x, y)) != ignoreFullTransparency(other.getRGB(x, y))) {</span>
-<span class="fc" id="L545">                            return false;</span>
+<span class="fc bfc" id="L548" title="All 2 branches covered.">            if (equal) {</span>
+<span class="fc bfc" id="L549" title="All 2 branches covered.">                for (int y = 0; y &lt; image.getHeight(); y++) {</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">                    for (int x = 0; x &lt; image.getWidth(); x++) {</span>
+<span class="fc bfc" id="L551" title="All 2 branches covered.">                        if (ignoreFullTransparency(image.getRGB(x, y)) != ignoreFullTransparency(other.getRGB(x, y))) {</span>
+<span class="fc" id="L552">                            return false;</span>
                         }
                     }
                 }
             }
 
-<span class="fc" id="L551">            return equal;</span>
+<span class="fc" id="L558">            return equal;</span>
         }
 
         @Override
         public int hashCode() {
-<span class="pc bpc" id="L556" title="1 of 2 branches missed.">            if (image == null) {</span>
-<span class="nc" id="L557">                return 0;</span>
+<span class="fc bfc" id="L563" title="All 2 branches covered.">            if (image == null) {</span>
+<span class="fc" id="L564">                return 0;</span>
             }
 
-<span class="fc" id="L560">            int hash = image.getWidth() ^ image.getHeight() &lt;&lt; 16;</span>
+<span class="fc" id="L567">            int hash = image.getWidth() ^ image.getHeight() &lt;&lt; 16;</span>
 
             // Computes the hashCode based on an 4 x 4 to 7 x 7 grid of image's pixels
-<span class="pc bpc" id="L563" title="1 of 2 branches missed.">            final int xIncrement = image.getWidth() &gt; 7 ? image.getWidth() &gt;&gt; 2 : 1;</span>
-<span class="pc bpc" id="L564" title="1 of 2 branches missed.">            final int yIncrement = image.getHeight() &gt; 7 ? image.getHeight() &gt;&gt; 2 : 1;</span>
+<span class="fc bfc" id="L570" title="All 2 branches covered.">            final int xIncrement = image.getWidth() &gt; 7 ? image.getWidth() &gt;&gt; 2 : 1;</span>
+<span class="fc bfc" id="L571" title="All 2 branches covered.">            final int yIncrement = image.getHeight() &gt; 7 ? image.getHeight() &gt;&gt; 2 : 1;</span>
 
-<span class="fc bfc" id="L566" title="All 2 branches covered.">            for (int y = 0; y &lt; image.getHeight(); y += yIncrement) {</span>
-<span class="fc bfc" id="L567" title="All 2 branches covered.">                for (int x = 0; x &lt; image.getWidth(); x += xIncrement) {</span>
-<span class="fc" id="L568">                    hash ^= ignoreFullTransparency(image.getRGB(x, y));</span>
+<span class="fc bfc" id="L573" title="All 2 branches covered.">            for (int y = 0; y &lt; image.getHeight(); y += yIncrement) {</span>
+<span class="fc bfc" id="L574" title="All 2 branches covered.">                for (int x = 0; x &lt; image.getWidth(); x += xIncrement) {</span>
+<span class="fc" id="L575">                    hash ^= ignoreFullTransparency(image.getRGB(x, y));</span>
                 }
             }
 
-<span class="fc" id="L572">            return hash;</span>
+<span class="fc" id="L579">            return hash;</span>
         }
 
         /**
@@ -583,11 +590,11 @@ public class SpriteImageBuilder {
          * @return the int
          */
         private static int ignoreFullTransparency(int pixel) {
-<span class="fc bfc" id="L586" title="All 2 branches covered.">            if ((pixel &amp; 0xff000000) == 0x00000000) {</span>
-<span class="fc" id="L587">                return 0;</span>
+<span class="fc bfc" id="L593" title="All 2 branches covered.">            if ((pixel &amp; 0xff000000) == 0x00000000) {</span>
+<span class="fc" id="L594">                return 0;</span>
             }
-<span class="fc" id="L589">            return pixel;</span>
+<span class="fc" id="L596">            return pixel;</span>
         }
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

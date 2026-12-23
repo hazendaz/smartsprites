@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LevelCounterMessageSink.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">smartsprites</a> &gt; <a href="index.source.html" class="el_package">org.carrot2.labs.smartsprites.message</a> &gt; <span class="el_source">LevelCounterMessageSink.java</span></div><h1>LevelCounterMessageSink.java</h1><pre class="source lang-java linenums">/*
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LevelCounterMessageSink.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SmartSprites</a> &gt; <a href="index.source.html" class="el_package">org.carrot2.labs.smartsprites.message</a> &gt; <span class="el_source">LevelCounterMessageSink.java</span></div><h1>LevelCounterMessageSink.java</h1><pre class="source lang-java linenums">/*
  * SPDX-License-Identifier: BSD-3-Clause
  * See LICENSE file for details.
  *
@@ -12,7 +12,7 @@ import org.carrot2.labs.smartsprites.message.Message.MessageLevel;
 /**
  * Counts the number of messages logged with different levels.
  */
-<span class="fc" id="L15">public class LevelCounterMessageSink implements MessageSink {</span>
+public class LevelCounterMessageSink implements MessageSink {
 
     /** Number of info messages. */
 <span class="fc" id="L18">    private int infoCount = 0;</span>
@@ -20,16 +20,22 @@ import org.carrot2.labs.smartsprites.message.Message.MessageLevel;
     /** Number of warning messages. */
 <span class="fc" id="L21">    private int warnCount = 0;</span>
 
+    /**
+     * Instantiates a new level counter message sink.
+     */
+<span class="fc" id="L26">    public LevelCounterMessageSink() {</span>
+<span class="fc" id="L27">    }</span>
+
     @Override
     public void add(Message message) {
-<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (MessageLevel.INFO.equals(message.level)) {</span>
-<span class="fc" id="L26">            infoCount++;</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (MessageLevel.INFO.equals(message.level)) {</span>
+<span class="fc" id="L32">            infoCount++;</span>
         }
 
-<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (MessageLevel.WARN.equals(message.level)) {</span>
-<span class="fc" id="L30">            warnCount++;</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (MessageLevel.WARN.equals(message.level)) {</span>
+<span class="fc" id="L36">            warnCount++;</span>
         }
-<span class="fc" id="L32">    }</span>
+<span class="fc" id="L38">    }</span>
 
     /**
      * Gets the info count.
@@ -37,7 +43,7 @@ import org.carrot2.labs.smartsprites.message.Message.MessageLevel;
      * @return the info count
      */
     public int getInfoCount() {
-<span class="fc" id="L40">        return infoCount;</span>
+<span class="fc" id="L46">        return infoCount;</span>
     }
 
     /**
@@ -46,7 +52,7 @@ import org.carrot2.labs.smartsprites.message.Message.MessageLevel;
      * @return the warn count
      */
     public int getWarnCount() {
-<span class="fc" id="L49">        return warnCount;</span>
+<span class="fc" id="L55">        return warnCount;</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

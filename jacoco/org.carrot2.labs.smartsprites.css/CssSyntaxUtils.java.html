@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CssSyntaxUtils.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">smartsprites</a> &gt; <a href="index.source.html" class="el_package">org.carrot2.labs.smartsprites.css</a> &gt; <span class="el_source">CssSyntaxUtils.java</span></div><h1>CssSyntaxUtils.java</h1><pre class="source lang-java linenums">/*
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CssSyntaxUtils.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SmartSprites</a> &gt; <a href="index.source.html" class="el_package">org.carrot2.labs.smartsprites.css</a> &gt; <span class="el_source">CssSyntaxUtils.java</span></div><h1>CssSyntaxUtils.java</h1><pre class="source lang-java linenums">/*
  * SPDX-License-Identifier: BSD-3-Clause
  * See LICENSE file for details.
  *
@@ -6,6 +6,8 @@
  * Copyright (C) 2007-2009, Stanisław Osiński.
  */
 package org.carrot2.labs.smartsprites.css;
+
+import com.google.common.base.Splitter;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -28,8 +30,8 @@ import org.carrot2.util.StringUtils;
 public class CssSyntaxUtils {
 
     /** The Constant URL_PATTERN. */
-<span class="fc" id="L31">    private static final Pattern URL_PATTERN = Pattern</span>
-<span class="fc" id="L32">            .compile(&quot;[uU][rR][lL]\\(\\s*(?:'([^']*)'|\&quot;([^\&quot;]*)\&quot;|([^'\&quot;\\)]*))\\s*\\)&quot;);</span>
+<span class="fc" id="L33">    private static final Pattern URL_PATTERN = Pattern</span>
+<span class="fc" id="L34">            .compile(&quot;[uU][rR][lL]\\(\\s*(?:'([^']*)'|\&quot;([^\&quot;]*)\&quot;|([^'\&quot;\\)]*))\\s*\\)&quot;);</span>
 
     /** URL matcher group index for single-quoted values. */
     private static final int URL_GROUP_SINGLE_QUOTED = 1;
@@ -41,10 +43,10 @@ public class CssSyntaxUtils {
     private static final int URL_GROUP_UNQUOTED = 3;
 
     /** The Constant COLOR_PATTERN. */
-<span class="fc" id="L44">    private static final Pattern COLOR_PATTERN = Pattern.compile(&quot;#([0-9a-f]{6})&quot;);</span>
+<span class="fc" id="L46">    private static final Pattern COLOR_PATTERN = Pattern.compile(&quot;#([0-9a-f]{6})&quot;);</span>
 
     /** The Constant IMPORTANT_PATTERN. */
-<span class="fc" id="L47">    private static final Pattern IMPORTANT_PATTERN = Pattern.compile(&quot;!\\s*important&quot;);</span>
+<span class="fc" id="L49">    private static final Pattern IMPORTANT_PATTERN = Pattern.compile(&quot;!\\s*important&quot;);</span>
 
     /**
      * Instantiates a new css syntax utils.
@@ -62,7 +64,7 @@ public class CssSyntaxUtils {
      * @return the list
      */
     public static List&lt;CssProperty&gt; extractProperties(String text) {
-<span class="fc" id="L65">        return extractRules(text, null);</span>
+<span class="fc" id="L67">        return extractRules(text, null);</span>
     }
 
     /**
@@ -76,28 +78,28 @@ public class CssSyntaxUtils {
      * @return the list
      */
     public static List&lt;CssProperty&gt; extractRules(String text, MessageLog messageLog) {
-<span class="fc" id="L79">        final List&lt;CssProperty&gt; rules = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L81">        final List&lt;CssProperty&gt; rules = new ArrayList&lt;&gt;();</span>
 
-<span class="fc" id="L81">        final String[] chunks = text.split(&quot;;&quot;);</span>
-<span class="fc bfc" id="L82" title="All 2 branches covered.">        for (final String chunk : chunks) {</span>
-<span class="fc" id="L83">            final String[] parts = chunk.split(&quot;:&quot;, 2);</span>
+<span class="fc" id="L83">        final Iterable&lt;String&gt; chunks = Splitter.on(';').omitEmptyStrings().split(text);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        for (final String chunk : chunks) {</span>
+<span class="fc" id="L85">            final String[] parts = chunk.split(&quot;:&quot;, 2);</span>
 
-<span class="fc bfc" id="L85" title="All 2 branches covered.">            if (parts.length == 2) {</span>
-<span class="fc" id="L86">                String value = parts[1].trim();</span>
-<span class="fc" id="L87">                final Matcher matcher = IMPORTANT_PATTERN.matcher(value);</span>
-<span class="fc" id="L88">                boolean important = false;</span>
-<span class="fc bfc" id="L89" title="All 2 branches covered.">                if (matcher.find()) {</span>
-<span class="fc" id="L90">                    important = true;</span>
-<span class="fc" id="L91">                    value = matcher.replaceAll(&quot;&quot;);</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (parts.length == 2) {</span>
+<span class="fc" id="L88">                String value = parts[1].trim();</span>
+<span class="fc" id="L89">                final Matcher matcher = IMPORTANT_PATTERN.matcher(value);</span>
+<span class="fc" id="L90">                boolean important = false;</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">                if (matcher.find()) {</span>
+<span class="fc" id="L92">                    important = true;</span>
+<span class="fc" id="L93">                    value = matcher.replaceAll(&quot;&quot;);</span>
                 }
 
-<span class="fc" id="L94">                rules.add(new CssProperty(parts[0].trim().toLowerCase(Locale.ENGLISH), value.trim(), important));</span>
-<span class="fc bfc" id="L95" title="All 2 branches covered.">            } else if (messageLog != null) {</span>
-<span class="fc" id="L96">                messageLog.warning(Message.MessageType.MALFORMED_CSS_RULE, chunk.trim());</span>
+<span class="fc" id="L96">                rules.add(new CssProperty(parts[0].trim().toLowerCase(Locale.ENGLISH), value.trim(), important));</span>
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">            } else if (messageLog != null) {</span>
+<span class="nc" id="L98">                messageLog.warning(Message.MessageType.MALFORMED_CSS_RULE, chunk.trim());</span>
             }
-        }
+<span class="fc" id="L100">        }</span>
 
-<span class="fc" id="L100">        return rules;</span>
+<span class="fc" id="L102">        return rules;</span>
     }
 
     /**
@@ -110,11 +112,11 @@ public class CssSyntaxUtils {
      * @return the map
      */
     public static Map&lt;String, CssProperty&gt; propertiesAsMap(Collection&lt;CssProperty&gt; rules) {
-<span class="fc" id="L113">        final Map&lt;String, CssProperty&gt; result = new LinkedHashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L114" title="All 2 branches covered.">        for (final CssProperty cssProperty : rules) {</span>
-<span class="fc" id="L115">            result.put(cssProperty.rule, cssProperty);</span>
-<span class="fc" id="L116">        }</span>
-<span class="fc" id="L117">        return result;</span>
+<span class="fc" id="L115">        final Map&lt;String, CssProperty&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        for (final CssProperty cssProperty : rules) {</span>
+<span class="fc" id="L117">            result.put(cssProperty.rule, cssProperty);</span>
+<span class="fc" id="L118">        }</span>
+<span class="fc" id="L119">        return result;</span>
     }
 
     /**
@@ -128,11 +130,11 @@ public class CssSyntaxUtils {
      * @return the value
      */
     public static String getValue(Map&lt;String, CssProperty&gt; rules, String property) {
-<span class="fc" id="L131">        final CssProperty cssProperty = rules.get(property);</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">        if (cssProperty != null) {</span>
-<span class="fc" id="L133">            return cssProperty.value;</span>
+<span class="fc" id="L133">        final CssProperty cssProperty = rules.get(property);</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        if (cssProperty != null) {</span>
+<span class="fc" id="L135">            return cssProperty.value;</span>
         }
-<span class="fc" id="L135">        return null;</span>
+<span class="fc" id="L137">        return null;</span>
     }
 
     /**
@@ -147,7 +149,7 @@ public class CssSyntaxUtils {
      * @return true, if successful
      */
     public static boolean hasNonBlankValue(Map&lt;String, CssProperty&gt; properties, String propertyName) {
-<span class="pc bpc" id="L150" title="1 of 4 branches missed.">        return properties.containsKey(propertyName) &amp;&amp; StringUtils.isNotBlank(properties.get(propertyName).value);</span>
+<span class="pc bpc" id="L152" title="1 of 4 branches missed.">        return properties.containsKey(propertyName) &amp;&amp; StringUtils.isNotBlank(properties.get(propertyName).value);</span>
     }
 
     /**
@@ -159,7 +161,7 @@ public class CssSyntaxUtils {
      * @return the string
      */
     public static String unpackUrl(String urlValue) {
-<span class="fc" id="L162">        return unpackUrl(urlValue, null);</span>
+<span class="fc" id="L164">        return unpackUrl(urlValue, null);</span>
     }
 
     /**
@@ -174,21 +176,21 @@ public class CssSyntaxUtils {
      * @return the string
      */
     public static String unpackUrl(String urlValue, MessageLog messageLog) {
-<span class="fc" id="L177">        final Matcher matcher = URL_PATTERN.matcher(urlValue);</span>
-<span class="fc bfc" id="L178" title="All 2 branches covered.">        if (!matcher.matches()) {</span>
-<span class="pc bpc" id="L179" title="1 of 2 branches missed.">            if (messageLog != null) {</span>
-<span class="fc" id="L180">                messageLog.warning(MessageType.MALFORMED_URL, urlValue);</span>
+<span class="fc" id="L179">        final Matcher matcher = URL_PATTERN.matcher(urlValue);</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">        if (!matcher.matches()) {</span>
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">            if (messageLog != null) {</span>
+<span class="fc" id="L182">                messageLog.warning(MessageType.MALFORMED_URL, urlValue);</span>
             }
-<span class="fc" id="L182">            return null;</span>
+<span class="fc" id="L184">            return null;</span>
         }
-<span class="fc" id="L184">        String url = matcher.group(URL_GROUP_SINGLE_QUOTED);</span>
-<span class="fc bfc" id="L185" title="All 2 branches covered.">        if (url == null) {</span>
-<span class="fc" id="L186">            url = matcher.group(URL_GROUP_DOUBLE_QUOTED);</span>
+<span class="fc" id="L186">        String url = matcher.group(URL_GROUP_SINGLE_QUOTED);</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">        if (url == null) {</span>
+<span class="fc" id="L188">            url = matcher.group(URL_GROUP_DOUBLE_QUOTED);</span>
         }
-<span class="fc bfc" id="L188" title="All 2 branches covered.">        if (url == null) {</span>
-<span class="fc" id="L189">            url = matcher.group(URL_GROUP_UNQUOTED);</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">        if (url == null) {</span>
+<span class="fc" id="L191">            url = matcher.group(URL_GROUP_UNQUOTED);</span>
         }
-<span class="pc bpc" id="L191" title="1 of 2 branches missed.">        return url != null ? url.trim() : url;</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">        return url != null ? url.trim() : url;</span>
     }
 
     /**
@@ -205,15 +207,15 @@ public class CssSyntaxUtils {
      * @return the color
      */
     public static Color parseColor(String colorValue, MessageLog messageLog, Color defaultColor) {
-<span class="fc" id="L208">        final Matcher matcher = COLOR_PATTERN.matcher(colorValue);</span>
-<span class="fc bfc" id="L209" title="All 2 branches covered.">        if (!matcher.matches()) {</span>
-<span class="pc bpc" id="L210" title="1 of 2 branches missed.">            if (messageLog != null) {</span>
-<span class="fc" id="L211">                messageLog.warning(MessageType.MALFORMED_COLOR, colorValue);</span>
+<span class="fc" id="L210">        final Matcher matcher = COLOR_PATTERN.matcher(colorValue);</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">        if (!matcher.matches()) {</span>
+<span class="pc bpc" id="L212" title="1 of 2 branches missed.">            if (messageLog != null) {</span>
+<span class="fc" id="L213">                messageLog.warning(MessageType.MALFORMED_COLOR, colorValue);</span>
             }
-<span class="fc" id="L213">            return defaultColor;</span>
+<span class="fc" id="L215">            return defaultColor;</span>
         }
 
-<span class="fc" id="L216">        return new Color(Integer.parseInt(matcher.group(1), 16));</span>
+<span class="fc" id="L218">        return new Color(Integer.parseInt(matcher.group(1), 16));</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,3 +1,6 @@
 org.carrot2.labs.smartsprites
+org.carrot2.labs.smartsprites.css
+org.carrot2.labs.smartsprites.message
+org.carrot2.labs.smartsprites.resource
 org.carrot2.labs.test
 org.carrot2.util
