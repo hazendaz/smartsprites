@@ -56,7 +56,7 @@
 
 			//Also animate the placeholder if we have one
 			if(ui.instance.placeholder) ui.instance.placeholder.animate({ opacity: 'hide' }, parseInt(ui.options.revert, 10) || 500);
-			
+
 			ui.helper.animate({
 				left: cur.left - self.offsetParentOffset.left - (parseInt(self.currentItem.css('marginLeft')) || 0),
 				top: cur.top - self.offsetParentOffset.top - (parseInt(self.currentItem.css('marginTop')) || 0)
@@ -71,7 +71,7 @@
 		}
 	});
 
-	
+
 	$.ui.plugin.add("sortable", "containment", {
 		start: function(e,ui) {
 
@@ -107,7 +107,7 @@
 			var h = ui.helper;
 			var c = o.containment;
 			var self = ui.instance;
-			
+
 			if(c.constructor == Array) {
 				if((ui.absolutePosition.left < c[0])) self.position.left = c[0] - (self.offset.left - self.clickOffset.left);
 				if((ui.absolutePosition.top < c[1])) self.position.top = c[1] - (self.offset.top - self.clickOffset.top);
@@ -147,7 +147,7 @@
 			}(this);
 		},
 		sort: function(e,ui) {
-			
+
 			var o = ui.options;
 			var i = ui.instance;
 
@@ -155,7 +155,7 @@
 				if(i.overflowY[0].offsetHeight - (ui.position.top - i.overflowY[0].scrollTop + i.clickOffset.top) < o.scrollSensitivity)
 					i.overflowY[0].scrollTop = i.overflowY[0].scrollTop + o.scrollSpeed;
 				if((ui.position.top - i.overflowY[0].scrollTop + i.clickOffset.top) < o.scrollSensitivity)
-					i.overflowY[0].scrollTop = i.overflowY[0].scrollTop - o.scrollSpeed;				
+					i.overflowY[0].scrollTop = i.overflowY[0].scrollTop - o.scrollSpeed;
 			} else {
 				//$(document.body).append('<p>'+(e.pageY - $(document).scrollTop())+'</p>');
 				if(e.pageY - $(document).scrollTop() < o.scrollSensitivity)
@@ -163,19 +163,19 @@
 				if($(window).height() - (e.pageY - $(document).scrollTop()) < o.scrollSensitivity)
 					$(document).scrollTop($(document).scrollTop() + o.scrollSpeed);
 			}
-			
+
 			if(i.overflowX[0] != document && i.overflowX[0].tagName != 'HTML') {
 				if(i.overflowX[0].offsetWidth - (ui.position.left - i.overflowX[0].scrollLeft + i.clickOffset.left) < o.scrollSensitivity)
 					i.overflowX[0].scrollLeft = i.overflowX[0].scrollLeft + o.scrollSpeed;
 				if((ui.position.top - i.overflowX[0].scrollLeft + i.clickOffset.left) < o.scrollSensitivity)
-					i.overflowX[0].scrollLeft = i.overflowX[0].scrollLeft - o.scrollSpeed;				
+					i.overflowX[0].scrollLeft = i.overflowX[0].scrollLeft - o.scrollSpeed;
 			} else {
 				if(e.pageX - $(document).scrollLeft() < o.scrollSensitivity)
 					$(document).scrollLeft($(document).scrollLeft() - o.scrollSpeed);
 				if($(window).width() - (e.pageX - $(document).scrollLeft()) < o.scrollSensitivity)
 					$(document).scrollLeft($(document).scrollLeft() + o.scrollSpeed);
 			}
-			
+
 			ui.instance.recallOffset(e);
 
 		}

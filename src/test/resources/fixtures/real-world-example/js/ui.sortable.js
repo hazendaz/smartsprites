@@ -20,7 +20,7 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 		sortable: function(options) {
 			if ( options == "serialize" )
 				return $.data(this, "ui-sortable").serialize();
-			
+
 			return this.each(function() {
 				if (typeof options == "string") {
 					var sort = $.data(this, "ui-sortable");
@@ -31,13 +31,13 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 			});
 		}
 	});
-	
+
 	$.ui.sortable = function(element, options) {
 		//Initialize needed constants
 		var self = this;
-		
+
 		this.element = $(element);
-		
+
 		$.data(element, "ui-sortable", this);
 		this.element.addClass("ui-sortable");
 
@@ -48,22 +48,22 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 			items: this.options.items || '> *',
 			zIndex: this.options.zIndex || 1000,
 			startCondition: function() {
-				return !self.disabled;	
-			}		
+				return !self.disabled;
+			}
 		});
-		
+
 		$(element).bind("setData.sortable", function(event, key, value){
 			self.options[key] = value;
 		}).bind("getData.sortable", function(event, key){
 			return self.options[key];
 		});
-		
+
 		//Get the items
 		this.refresh();
 
 		//Let's determine if the items are floating
 		this.floating = /left|right/.test(this.items[0].item.css('float'));
-		
+
 		//Let's determine the parent's offset
 		if(!/(relative|absolute|fixed)/.test(this.element.css('position'))) this.element.css('position', 'relative');
 		this.offset = this.element.offset({ border: false });
@@ -88,13 +88,13 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 				if(currentItem) {
 					this.currentItem = currentItem;
 					return true;
-				} else return false; 
+				} else return false;
 
 			}
 		});
 
 	};
-	
+
 	$.extend($.ui.sortable.prototype, {
 		plugins: {},
 		ui: function() {
@@ -105,52 +105,52 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 				absolutePosition: this.positionAbs,
 				instance: this,
 				options: this.options
-			};		
+			};
 		},
 		propagate: function(n,e) {
 			$.ui.plugin.call(this, n, [e, this.ui()]);
 			this.element.triggerHandler(n == "sort" ? n : "sort"+n, [e, this.ui()], this.options[n]);
 		},
 		serialize: function(o) {
-			
+
 			var items = $(this.options.items, this.element); //Only the items of the sortable itself
 			var str = '';
 			o = o || {};
-			
+
 			$(this.options.items, this.element).each(function() {
 				var res = (this.getAttribute(o.attribute || 'id') || '').match(o.expression || /(.+)[-=_](.+)/);
-				if(res) str += res[1]+'[]='+res[2];				
+				if(res) str += res[1]+'[]='+res[2];
 			});
-			
+
 			return str;
-			
+
 		},
 		intersectsWith: function(item) {
-			
+
 			var x1 = this.positionAbs.left, x2 = x1 + this.helperProportions.width,
 			    y1 = this.positionAbs.top, y2 = y1 + this.helperProportions.height;
-			var l = item.left, r = l + item.width, 
+			var l = item.left, r = l + item.width,
 			    t = item.top,  b = t + item.height;
-			
+
 			return (   l < x1 + (this.helperProportions.width  / 2)        // Right Half
 				&&     x2 - (this.helperProportions.width  / 2) < r    // Left Half
 				&& t < y1 + (this.helperProportions.height / 2)        // Bottom Half
 				&&     y2 - (this.helperProportions.height / 2) < b ); // Top Half
-			
+
 		},
 		refresh: function() {
-			
+
 			this.items = [];
 			var items = this.items;
 			var queries = [$(this.options.items, this.element)];
-			
+
 			if(this.options.connectWith) {
 				for (var i = this.options.connectWith.length - 1; i >= 0; i--){
 					var inst = $.data($(this.options.connectWith[i])[0], 'ui-sortable');
 					if(inst && !inst.disabled) queries.push($(inst.options.items, inst.element));
 				};
 			}
-			
+
 			for (var i = queries.length - 1; i >= 0; i--){
 				queries[i].each(function() {
 					$.data(this, 'ui-sortable-item', true); // Data for target checking (mouse manager)
@@ -178,7 +178,7 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 				.removeData("ui-sortable")
 				.unbind(".sortable")
 				.removeMouseInteraction();
-			
+
 			for ( var i = this.items.length - 1; i >= 0; i-- )
 				this.items[i].item.removeData("ui-sortable-item");
 		},
@@ -210,16 +210,16 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 				left: (r ? parseInt(this.helper.css('left')) || 0 : elementPosition.left + (this.offsetParent[0] == document.body ? 0 : this.offsetParent[0].scrollLeft)),
 				top: (r ? parseInt(this.helper.css('top')) || 0 : elementPosition.top + (this.offsetParent[0] == document.body ? 0 : this.offsetParent[0].scrollTop))
 			};
-			
+
 			//Generate a flexible offset that will later be subtracted from e.pageX/Y
 			this.offset = {
 				left: this._pageX - this.originalPosition.left + (parseInt(this.currentItem.css('marginLeft')) || 0),
 				top: this._pageY - this.originalPosition.top + (parseInt(this.currentItem.css('marginTop')) || 0)
 			};
-			
+
 		},
 		start: function(e) {
-			
+
 			var o = this.options;
 
 			//Refresh the droppable items
@@ -234,9 +234,9 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 				while(cp) {
 					if(cp.style && (/(absolute|relative|fixed)/).test($.css(cp,'position'))) return $(cp);
 					cp = cp.parentNode ? cp.parentNode : null;
-				}; return $("body");		
+				}; return $("body");
 			})(this.helper[0].parentNode);
-			
+
 			//Prepare variables for position generation
 			this.elementOffset = this.currentItem.offset();
 			this.offsetParentOffset = this.offsetParent.offset();
@@ -244,13 +244,13 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 			this._pageX = e.pageX; this._pageY = e.pageY;
 			this.clickOffset = { left: e.pageX - this.elementOffset.left, top: e.pageY - this.elementOffset.top };
 			var r = this.helper.css('position') == 'relative';
-			
+
 			//Generate the original position
 			this.originalPosition = {
 				left: (r ? parseInt(this.helper.css('left')) || 0 : elementPosition.left + (this.offsetParent[0] == document.body ? 0 : this.offsetParent[0].scrollLeft)),
 				top: (r ? parseInt(this.helper.css('top')) || 0 : elementPosition.top + (this.offsetParent[0] == document.body ? 0 : this.offsetParent[0].scrollTop))
 			};
-			
+
 			//Generate a flexible offset that will later be subtracted from e.pageX/Y
 			//I hate margins - they need to be removed before positioning the element absolutely..
 			this.offset = {
@@ -271,25 +271,25 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 
 			//Save and store the helper proportions
 			this.helperProportions = { width: this.helper.outerWidth(), height: this.helper.outerHeight() };
-			
-			//Set the original element visibility to hidden to still fill out the white space	
+
+			//Set the original element visibility to hidden to still fill out the white space
 			$(this.currentItem).css('visibility', 'hidden');
 
 			return false;
-						
+
 		},
 		stop: function(e) {
 
 			this.propagate("stop", e); //Call plugins and trigger callbacks
 			if(this.positionDOM != this.currentItem.prev()[0]) this.propagate("update", e);
-			
-			if(this.cancelHelperRemoval) return false;			
+
+			if(this.cancelHelperRemoval) return false;
 			$(this.currentItem).css('visibility', 'visible');
 			if(this.placeholder) this.placeholder.remove();
 			this.helper.remove();
 
 			return false;
-			
+
 		},
 		drag: function(e) {
 
@@ -313,7 +313,7 @@ if (window.Node && Node.prototype && !Node.prototype.contains) {
 			this.propagate("sort", e); //Call plugins and callbacks
 			this.helper.css({ left: this.position.left+'px', top: this.position.top+'px' }); // Stick the helper to the cursor
 			return false;
-			
+
 		}
 	});
 

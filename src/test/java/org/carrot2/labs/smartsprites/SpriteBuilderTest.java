@@ -30,12 +30,16 @@ import org.carrot2.labs.smartsprites.message.Message.MessageType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Test cases for {@link SpriteBuilder}. The test cases read/ write files to the directories contained in the test/
  * directory.
  */
 class SpriteBuilderTest extends TestWithMemoryMessageSink {
+
+    @TempDir
+    private Path temporaryDirectory;
 
     /** Builder under tests, initialized in {@link #buildSprites(SmartSpritesParameters)}. */
     private SpriteBuilder spriteBuilder;
@@ -848,7 +852,42 @@ class SpriteBuilderTest extends TestWithMemoryMessageSink {
      * @return the file
      */
     private File testDir(String test) {
-        return Path.of("test/" + test).toFile();
+        final String fixture = test.replace('\\', '/');
+        final String fixtureRoot = fixture.contains("/") ? fixture.substring(0, fixture.indexOf('/')) : fixture;
+        final Path destination = temporaryDirectory.resolve(fixtureRoot);
+        final String fixtureResource = Path.of("fixtures", fixtureRoot).toString().replace('\\', '/');
+        if (!java.nio.file.Files.exists(destination)
+                && getClass().getClassLoader().getResource(fixtureResource) != null) {
+            copyFixture(Path.of("fixtures", fixtureRoot), destination);
+        }
+        return destination.resolve(fixture.substring(fixtureRoot.length()).replaceFirst("^/", "")).toFile();
+    }
+
+    private void copyFixture(Path resourcePath, Path destination) {
+        try {
+            Path sourceRoot = Path
+                    .of(getClass().getClassLoader().getResource(resourcePath.toString().replace('\\', '/')).toURI());
+            try (var paths = java.nio.file.Files.walk(sourceRoot)) {
+                paths.forEach(source -> {
+                    Path relative = sourceRoot.relativize(source);
+                    Path target = destination.resolve(relative);
+                    try {
+                        if (java.nio.file.Files.isDirectory(source)) {
+                            java.nio.file.Files.createDirectories(target);
+                        } else {
+                            java.nio.file.Files.createDirectories(target.getParent());
+                            java.nio.file.Files.copy(source, target);
+                        }
+                    } catch (IOException e) {
+                        throw new IllegalStateException(e);
+                    }
+                });
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not copy fixture " + resourcePath, e);
+        } catch (java.net.URISyntaxException e) {
+            throw new IllegalStateException("Could not locate fixture " + resourcePath, e);
+        }
     }
 
     /**

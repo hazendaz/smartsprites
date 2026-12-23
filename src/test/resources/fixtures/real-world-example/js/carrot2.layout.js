@@ -40,7 +40,7 @@
       // Get content dimensions
       var contentWidth = $this.outerWidth();
       var contentHeight = $this.outerHeight();
-    
+
       // Add glow markup
       var $glowDiv = $("<span class='" + glowClass + "'></span>");
       $this.before($glowDiv);

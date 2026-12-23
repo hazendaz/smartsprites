@@ -19,7 +19,7 @@
         change: function() {
           $tabContainer.trigger("tabsChanged");
         },
-        sort: function() {  
+        sort: function() {
           if (!window.tabDragStarted) {
             $tabContainer.find("li:last").addClass("drag");
             $tabContainer.find("li:not(.drag), #tab-lead-in").css("visibility", "visible").animate({opacity: 0.5}, 300);
