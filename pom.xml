@@ -69,7 +69,7 @@
         <checkstyle.config>checkstyle-4space.xml</checkstyle.config>
 
         <!-- JaCoCo minimum code coverage -->
-        <jacoco.minimum.coverage>0.85</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.87</jacoco.minimum.coverage>
 
         <!-- Automatic module name -->
         <module.name>org.carrot2.labs.smartsprites</module.name>

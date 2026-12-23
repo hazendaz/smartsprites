@@ -128,6 +128,27 @@ class ColorQuantizerTest extends BufferedImageTestBase {
     }
 
     /**
+     * Test quantize image with more than indexed color limit.
+     */
+    @Test
+    void testQuantizeImageWithMoreThanIndexedColorLimit() {
+        final BufferedImage image = new BufferedImage(32, 32, BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                final int red = (x * 37 + y * 11) & 0xff;
+                final int green = (x * 17 + y * 53) & 0xff;
+                final int blue = (x * 71 + y * 29) & 0xff;
+                image.setRGB(x, y, 0xff000000 | red << 16 | green << 8 | blue);
+            }
+        }
+
+        final BufferedImage quantized = ColorQuantizer.quantize(image);
+
+        org.carrot2.labs.test.Assertions.assertThat(quantized).isIndexedColor();
+        assertEquals(BufferedImage.TYPE_BYTE_INDEXED, quantized.getType());
+    }
+
+    /**
      * Test many colors reduce.
      *
      * @throws IOException

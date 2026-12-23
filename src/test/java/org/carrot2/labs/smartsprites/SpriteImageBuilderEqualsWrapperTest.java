@@ -72,4 +72,36 @@ class SpriteImageBuilderEqualsWrapperTest {
         assertThat(wrapper).isNotEqualTo(new SpriteImageBuilder.BufferedImageEqualsWrapper(differentPixel));
         assertThat(wrapper).isNotEqualTo(new SpriteImageBuilder.BufferedImageEqualsWrapper(differentSize));
     }
+
+    /**
+     * Images differ when buffered image types differ.
+     */
+    @Test
+    void imagesDifferWhenBufferedImageTypesDiffer() {
+        final BufferedImage argb = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
+        final BufferedImage rgb = new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB);
+
+        assertThat(new SpriteImageBuilder.BufferedImageEqualsWrapper(argb))
+                .isNotEqualTo(new SpriteImageBuilder.BufferedImageEqualsWrapper(rgb));
+    }
+
+    /**
+     * Large images use multi point hash sampling.
+     */
+    @Test
+    void largeImagesUseMultiPointHashSampling() {
+        final BufferedImage first = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        final BufferedImage equal = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        first.setRGB(4, 4, 0xffaabbcc);
+        equal.setRGB(4, 4, 0xffaabbcc);
+        final BufferedImage different = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        different.setRGB(4, 4, 0xff112233);
+
+        final SpriteImageBuilder.BufferedImageEqualsWrapper firstWrapper = new SpriteImageBuilder.BufferedImageEqualsWrapper(
+                first);
+        assertThat(firstWrapper.hashCode())
+                .isEqualTo(new SpriteImageBuilder.BufferedImageEqualsWrapper(equal).hashCode());
+        assertThat(firstWrapper.hashCode())
+                .isNotEqualTo(new SpriteImageBuilder.BufferedImageEqualsWrapper(different).hashCode());
+    }
 }
