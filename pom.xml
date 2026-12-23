@@ -162,6 +162,7 @@
                             <licenseSet>
                                 <excludes combine.children="append">
                                     <exclude>**/*web.iff</exclude>
+                                    <exclude>NOTICE</exclude>
                                 </excludes>
                             </licenseSet>
                         </licenseSets>
