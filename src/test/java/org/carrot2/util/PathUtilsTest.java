@@ -164,4 +164,12 @@ class PathUtilsTest {
         assertEquals(null, PathUtils.getRelativeFilePath("C:\\projects\\app", "projects\\app\\src"));
         assertEquals(null, PathUtils.getRelativeFilePath("projects\\app", "C:\\projects\\app\\src"));
     }
+
+    /** Windows path comparison is case-insensitive, regardless of the host operating system. */
+    @Test
+    void windowsRelativePathComparisonIgnoresCase() {
+        assertEquals("Images\\sprite.png",
+                PathUtils.buildRelativePath("C:\\Project\\Images\\sprite.png", "c:\\project", '\\'));
+        assertEquals("..\\Other", PathUtils.buildRelativePath("C:\\Project\\Other", "c:\\project\\src", '\\'));
+    }
 }

@@ -26,6 +26,17 @@ import org.junit.jupiter.api.Test;
 class CssSyntaxUtilsTest extends TestWithMemoryMessageSink {
 
     /**
+     * Malformed rule without message log is ignored.
+     */
+    @Test
+    void malformedRuleWithoutMessageLogIsIgnored() {
+        List<CssProperty> rules = CssSyntaxUtils.extractRules("color:red;malformed", null);
+        assertEquals(1, rules.size());
+        assertEquals("color", rules.get(0).rule);
+        assertEquals("red", rules.get(0).value);
+    }
+
+    /**
      * Instantiates a new css syntax utils test.
      */
     CssSyntaxUtilsTest() {

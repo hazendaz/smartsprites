@@ -122,7 +122,7 @@ public class PathUtils {
      *
      * @return the string
      */
-    private static String buildRelativePath(String toPath, String fromPath, final char separatorChar) {
+    static String buildRelativePath(String toPath, String fromPath, final char separatorChar) {
         String separator = String.valueOf(separatorChar);
         String[] toTokens = Arrays.stream(toPath.split(Pattern.quote(separator))).filter(token -> !token.isEmpty())
                 .toArray(String[]::new);
